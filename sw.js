@@ -1,6 +1,6 @@
 /* CityFix service worker: қосымшаның қабығын кэштейді, сонда ол офлайн да ашылады.
    Карта тайлдары мен Firebase сұраныстары кэштелмейді. */
-const CACHE = 'cityfix-v3';
+const CACHE = 'cityfix-v4';
 
 // Хабарламаны басқанда қосымшаны ашып, сол өтінішті көрсетеді
 self.addEventListener('notificationclick', e => {

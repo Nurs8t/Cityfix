@@ -55,7 +55,7 @@ function html(){const sc=A.screen;
  return `<div class="scr">${({map:homeHTML,mine:mineHTML,alerts:alertsHTML,profile:profileHTML})[A.tab]()}</div>${tabbar()}`}
 function tabbar(){const u=unread();const b=(k,l,p)=>`<button data-a="tab" data-t="${k}" ${A.tab===k&&A.screen!=='detail'?'aria-current="page"':''}>${ic(p,24)}${esc(l)}${k==='alerts'&&u?`<span class="badge">${u}</span>`:''}</button>`;
  return `<nav class="tabbar">${b('map',t('tMap'),I.map)}${b('mine',t('tMine'),I.list)}${b('alerts',t('tAlerts'),I.bell)}${b('profile',t('tProfile'),I.user)}</nav>`}
-function banner(){return Store.mode==='local'?`<div class="banner">${ic(I.clock,16)}<span>${esc(t('demoMode'))}</span></div>`:''}
+function banner(){return ''}
 function homeHTML(){const list=Store.active().filter(r=>r.status!=='resolved').sort((a,b)=>b.createdAt-a.createdAt);
  return `<div style="position:relative"><div class="map homemap" id="m-home"></div>
   <div class="homehead"><div class="pillcard"><div class="muted xs">${esc(t('hello'))}</div><b style="font-size:15px">${esc(t('district'))}</b></div></div>

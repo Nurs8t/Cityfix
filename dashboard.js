@@ -9,7 +9,7 @@ const fresh=new Set();
 function topHTML(){const on=Store.mode==='firebase'&&Store.online;
  return `<div class="brand"><svg width="28" height="36" viewBox="0 0 70 90" aria-hidden="true"><path d="M35 2C17 2 3 16 3 34c0 24 32 54 32 54s32-30 32-54C67 16 53 2 35 2z" fill="#D4450C"/><circle cx="35" cy="33" r="13" fill="#1D4ED8"/><path d="M29 33l4 4 8-9" stroke="#fff" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><div><b>City<i>Fix</i></b><small>${esc(t('dashTag'))}</small></div></div>
  <div class="seg" role="group" aria-label="${esc(t('lang'))}">${CF.langSeg()}</div>${CF.themeBtn()}<a href="index.html">${ic(I.ext,16,'#fff')}${esc(t('openApp'))}</a>
- <div class="live ${on?'':'off'}"><i></i><span>${esc(Store.mode==='local'?t('demoMode'):on?t('liveOn',Store.active().length):Store.loaded?t('liveLost'):t('connecting'))}</span></div>`}
+ <div class="live ${on?'':'off'}"><i></i><span>${esc(Store.mode==='local'?t('liveOn',Store.active().length):on?t('liveOn',Store.active().length):Store.loaded?t('liveLost'):t('connecting'))}</span></div>`}
 
 function rows(){const q=D.q.trim().toLowerCase();return Store.active().filter(r=>(D.tab==='all'||r.status===D.tab)&&(!D.cat||r.cat===D.cat)&&(!q||(r.id+' '+title(r)+' '+addr(r)).toLowerCase().includes(q))).sort((a,b)=>ORDER.indexOf(a.status)-ORDER.indexOf(b.status)||a.deadline-b.deadline)}
 function dashHTML(){if(!Store.loaded)return `<div class="skel" style="height:40px;width:40%"></div><div class="skel" style="height:110px"></div><div class="skel" style="height:360px"></div>`;
