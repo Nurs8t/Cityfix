@@ -1,7 +1,9 @@
 /* CityFix — тұрғынның мобильді қосымшасы */
 (function(){
 'use strict';
-const {t,tp,pubName,nameOk,capName,Attempts,mmss,esc,ic,I,CATP,CATDEPT,STC,STP,ORDER,fmt,sd,catName,title,deptName,addr,chip,histText,legend,Store,hist,dupsOf,newId,me,LS,toast}=CF;
+const {t,tp,pubName,nameOk,capName,Attempts,mmss,esc,ic,I,CATP,CATDEPT,STC,STP,ORDER,fmt,sd,catName,title,deptName,addr,chip,histText,legend,Store,hist,dupsOf,newId,LS,toast}=CF;
+let me=CF.me; // the account id; after sign-in it is the same on every device for this phone number
+const useUid=uid=>{if(uid&&uid!==me){me=uid;LS.set('me',uid)}};
 const appEl=document.getElementById('app');
 const A={tab:'map',screen:'home',draft:null,detail:null,justSent:null,justKind:'new',rate:0,keep:false,busy:false,myPos:null,ret4:false,sr:null,search:{home:{},pick:{}}};
 
@@ -36,7 +38,7 @@ const SMS_MAX=5,SMS_LOCK=45*60*1000; // 5 wrong codes -> number blocked for 45 m
 const AUTH_LOCK=['login','code','pphone','pcode'];
 const profile=()=>LS.get('profile',null)||{};
 // The profile is also kept per phone number, so signing in again on this device skips the name screen
-function saveProfile(p){LS.set('profile',p);const all=LS.get('profiles',{})||{};all[p.phone]=p;LS.set('profiles',all)}
+function saveProfile(p){p={...p,uid:me};LS.set('profile',p);const all=LS.get('profiles',{})||{};all[p.phone]=p;LS.set('profiles',all);Store.putUser(CF.phoneKey(p.phone),p)}
 const nameLockUntil=p=>p&&p.nameChangedAt?p.nameChangedAt+30*864e5:0;
 const fullName=()=>[profile().firstName,profile().lastName].filter(Boolean).join(' ')||t('me');
 function setErr(id,msg){const el=document.getElementById(id);if(!el)return;el.textContent=msg||'';el.hidden=!msg}
@@ -78,7 +80,7 @@ function syncLock(){
   const cd=document.getElementById('lockCd');if(cd)cd.textContent=t('lockLeft',mmss(st.until-Date.now()))}
  ['getCodeBtn','resendBtn','code'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=st.locked});
  // Confirm is enabled only for a full 4-digit code; the code is never checked automatically
- const vb=document.getElementById('verifyBtn');if(vb){const c=document.getElementById('code');vb.disabled=st.locked||(c?c.value:(A.codeIn||'')).length<4}
+ const vb=document.getElementById('verifyBtn');if(vb){const c=document.getElementById('code');vb.disabled=A.busy||st.locked||(c?c.value:(A.codeIn||'')).length<4}
  return st.locked}
 
 function requestCode(){
@@ -94,8 +96,8 @@ function submitCode(){
  if((A.codeIn||'').length<4){A.err=t('codeShort');setErr('codeErr',A.err);return}
  if(A.codeIn===A.code){
   Attempts.reset(key);A.err='';
-  if(A.screen==='pcode')finishPhoneChange();else finishSignIn();
-  render();return}
+  if(A.screen==='pcode'){finishPhoneChange();render()}else{A.busy=true;render();finishSignIn().then(()=>{A.busy=false;render()})}
+  return}
  const st=Attempts.fail(key,SMS_MAX,SMS_LOCK);
  A.codeIn='';
  if(st.locked){A.err='';render();return} // 5th wrong code: render shows the lock
@@ -103,13 +105,17 @@ function submitCode(){
  const c=document.getElementById('code');if(c){c.value='';c.focus()}
  syncLock()}
 // A known phone goes straight in; a new one is asked for a name
-function finishSignIn(){
- const saved=(LS.get('profiles',{})||{})[digits(A.phone)];
- if(saved&&saved.firstName){LS.set('profile',saved);A.screen='home';A.tab='map';resumeDraft()}
+// The account is looked up in the database first, so the same number opens the same profile on any device
+async function finishSignIn(){
+ const ph=digits(A.phone),remote=await Store.getUser(CF.phoneKey(ph)),local=(LS.get('profiles',{})||{})[ph];
+ const saved=remote||local;
+ // old profiles made on this device before accounts existed keep this device's id, so their reports stay "mine"
+ useUid(saved&&saved.uid?saved.uid:saved?me:'u-'+CF.phoneKey(ph).slice(1));
+ if(saved&&saved.firstName){saveProfile({...saved,phone:ph});A.screen='home';A.tab='map';resumeDraft()}
  else A.screen='name'}
 function finishPhoneChange(){
  const p=profile(),all=LS.get('profiles',{})||{};
- delete all[p.phone];LS.set('profiles',all);
+ delete all[p.phone];LS.set('profiles',all);Store.delUser(CF.phoneKey(p.phone));
  saveProfile({...p,phone:digits(A.phone)});
  A.screen='edit';A.err='';toast(t('phoneSaved'))}
 
@@ -185,7 +191,7 @@ function banner(){return ''}
 function homeHTML(){const list=Store.active().filter(r=>r.status!=='resolved').sort((a,b)=>b.createdAt-a.createdAt);
  return `<div style="position:relative"><div class="map homemap" id="m-home"></div>
   <div class="homehead"><div id="s-home" style="width:100%"></div></div>
-  <button class="mapbtn" style="bottom:80px" data-a="locHome" aria-label="${esc(t('myLoc'))}">${ic(I.locate,22)}</button>
+  <button class="mapbtn" style="bottom:82px" data-a="locHome" aria-label="${esc(t('myLoc'))}" title="${esc(t('myLoc'))}">${ic(I.locate,24,'#fff',2.2)}</button>
   <button class="fab" data-a="new">${ic(I.plus,22,'#fff',2.4)}${esc(t('report'))}</button></div>
  <div class="col" style="margin-top:14px">${legend()}${banner()}
  ${A.sr&&A.sr.sel?nearHTML():`<div class="row" style="justify-content:space-between"><h2 class="h2">${esc(t('nearby'))}</h2><span class="muted sm">${esc(t('nActive',list.length))}</span></div>
@@ -239,7 +245,8 @@ function flowHTML(){const d=A.draft;
  if(A.screen==='rep2')return `<div class="col">${flowHead(2)}<h1 class="h1">${esc(t('whereT'))}</h1>
   <div class="pickwrap"><label for="q-pick" class="row sm" style="font-weight:600;gap:8px;margin-bottom:6px">${ic(I.pin,18)}${esc(t('addrFieldL'))}</label><div id="s-pick"></div></div>
   <div class="map pickmap" style="position:relative"><div id="m-pick" style="position:absolute;inset:0"></div><div class="crossdot"></div><svg class="crosshair" width="40" height="52" viewBox="0 0 70 90" aria-hidden="true"><path d="M35 2C17 2 3 16 3 34c0 24 32 54 32 54s32-30 32-54C67 16 53 2 35 2z" fill="#D4450C" stroke="#fff" stroke-width="4"/><circle cx="35" cy="33" r="12" fill="#fff"/></svg>
-  <button class="mapbtn" style="bottom:12px" data-a="locPick" aria-label="${esc(t('myLoc'))}">${ic(I.locate,22)}</button></div>
+  <div class="zoomstack"><button class="zbtn" data-a="zin" aria-label="${esc(t('zoomIn'))}" title="${esc(t('zoomIn'))}">${ic(I.plus,20,'currentColor',2.4)}</button><button class="zbtn" data-a="zout" aria-label="${esc(t('zoomOut'))}" title="${esc(t('zoomOut'))}">${ic('<path d="M5 12h14"/>',20,'currentColor',2.4)}</button></div>
+  <button class="mapbtn" style="bottom:14px" data-a="locPick" aria-label="${esc(t('myLoc'))}" title="${esc(t('myLoc'))}">${ic(I.locate,24,'#fff',2.2)}</button></div>
   <p class="muted sm" style="margin:0" id="pickhint">${esc(t('moveMap'))}</p>
   <span class="muted xs" id="pickcoord">${d.lat!=null?d.lat.toFixed(5)+', '+d.lng.toFixed(5):''}</span>
   <button class="btn pri" data-a="loc">${esc(A.ret4?t('doneBtn'):t('confirmPlace'))}</button></div>`;
@@ -271,13 +278,15 @@ function tlHTML(r){
   const sub=s==='assigned'&&r.dept&&i<=idx?deptName(r.dept)+' · '+when(s):i<=idx?when(s):s==='resolved'?t('photoWill'):'';
   const dot=done?ic(I.check,12,'#fff',3.4):rop?ic(I.reopen,12,'#fff',3):cur?ic(I.clock,12,'#0F172A',3):'';
   return `<div><div class="mk"><span class="dot ${done?'done':rop?'rop':cur?'cur':''}">${dot}</span>${i<3?'<span class="ln"></span>':''}</div><div class="tx"><b style="${i>idx?'color:var(--muted)':''}">${esc(t('st')[s])}</b>${sub?`<br><span class="muted xs">${esc(sub)}</span>`:''}</div></div>`}).join('')}</div>`}
-/* Event list in resident wording, newest first. Old reports (no reason / photo in history) still render. */
+/* Event list in resident wording, oldest first (top → bottom), as on Figma screen 32.
+   Done steps are green, the latest step is blue (in progress now), a reopen is red with its reason. */
 function histHTML(r){
  const hs=r.history||[],lastRes=hs.map(h=>h.s).lastIndexOf('resolved');
- const list=hs.map((h,i)=>({h,i})).filter(o=>['received','assigned','progress','resolved','reopened'].includes(o.h.s)).reverse();
+ const list=hs.map((h,i)=>({h,i})).filter(o=>['received','assigned','progress','resolved','reopened'].includes(o.h.s));
  if(!list.length)return '';
+ const last=list.length-1;
  const rows=list.map(({h,i},n)=>{
-  const p=h.p||{};let name,body='';
+  const p=h.p||{};let name,body='',extra='';
   if(h.s==='received')name=t('hv_received');
   else if(h.s==='assigned'){name=t('hv_assigned',deptName(p.dept)||t('tbd'));if(p.due)body=`<span class="muted xs">${esc(t('hv_due',sd(p.due)))}</span>`}
   else if(h.s==='progress')name=t('hv_progress');
@@ -285,12 +294,13 @@ function histHTML(r){
    name=t('hv_resolved');
    const note=p.note||(i===lastRes?r.resolveNote:''),photo=p.afterPhoto||(i===lastRes?r.afterPhoto:'');
    if(note)body+=`<span class="sm">${esc(note)}</span>`;
-   if(photo)body+=`<button type="button" class="hthumb" data-zoom><img src="${esc(photo)}" alt="${esc(t('after'))}"></button>`}
+   if(photo)body+=`<button type="button" class="hthumb" data-zoom><img src="${esc(photo)}" alt="${esc(t('after'))}"><span class="hlabel">${esc(t('after'))}</span></button>`}
   else{name=t('hv_reopened');if(p.reason)body=`<p class="hq">${esc(t('hv_reason',p.reason))}</p>`}
-  const red=h.s==='reopened',done=!red&&(n>0||h.s==='resolved');
-  const dot=red?ic(I.reopen,12,'#fff',3):done?ic(I.check,12,'#fff',3.4):ic(I.clock,12,'#0F172A',3);
-  return `<div><div class="mk"><span class="dot ${red?'rop':done?'done':'cur'}">${dot}</span>${n<list.length-1?'<span class="ln"></span>':''}</div><div class="tx"><b style="${red?'color:var(--err)':''}">${esc(name)}</b><span class="muted xs when">${esc(fmt(h.t))}</span>${body}</div></div>`}).join('');
- return `<section class="card" aria-labelledby="histT"><h2 class="h2" id="histT" style="margin-bottom:10px">${esc(t('histT'))}</h2><div class="tl htl">${rows}</div></section>`}
+  const red=h.s==='reopened',cur=n===last&&h.s!=='resolved'&&!red,state=red?'rop':cur?'cur':'done';
+  if(cur)extra=' · '+t('hvNow');
+  const dot=red?ic(I.reopen,13,'#fff',3):cur?ic(I.clock,13,'#fff',3):ic(I.check,13,'#fff',3.4);
+  return `<li class="hst-${state}"${cur?' aria-current="step"':''}><div class="mk"><span class="dot ${state}">${dot}</span>${n<last?'<span class="ln"></span>':''}</div><div class="tx"><b>${esc(name)}</b><span class="muted xs when">${esc(fmt(h.t)+extra)}</span>${body}</div></li>`}).join('');
+ return `<section class="card" aria-labelledby="histT"><h2 class="h2" id="histT" style="margin-bottom:12px">${esc(t('histT'))}</h2><ol class="tl htl">${rows}</ol></section>`}
 function detailHTML(r){if(!r)return `<div class="empty">${esc(t('notFound'))}</div>`;const own=r.author===me,sup=(r.supporters||[]).includes(me);const notes=(r.history||[]).filter(h=>h.by==='staff'&&!h.s);
  return `<div class="hero">${r.photo?`<img src="${r.photo}" alt="${esc(t('photoAlt'))}">`:`<div style="height:100%;display:grid;place-items:center">${ic(CATP[r.cat],64,'#DCE3EA',1.5)}</div>`}<button class="ibtn" data-a="back" aria-label="${esc(t('back'))}">${ic(I.back,20)}</button></div>
  <div class="sheet col"><div class="row" style="gap:8px">${chip(r.status)}<span class="muted xs">${esc(t('cNo'))} ${esc(r.id)}</span></div><h1 class="h1" style="font-size:24px">${esc(title(r))}</h1>
@@ -300,7 +310,7 @@ function detailHTML(r){if(!r)return `<div class="empty">${esc(t('notFound'))}</d
  ${!own&&r.status!=='resolved'?`<button class="btn ${sup?'':'pri'}" data-a="support" data-id="${esc(r.id)}" ${sup?'disabled':''}>${esc(sup?t('youSup'):t('meToo'))}</button>`:''}
  ${notes.map(h=>`<div class="card row" style="align-items:flex-start;background:var(--paper)"><span class="ico" style="background:#1D4ED8;color:#fff;width:36px;height:36px">${ic(I.msg,18)}</span><span><span class="muted xs">${esc(t('city'))} · ${esc(fmt(h.t))}</span><br>${esc(histText(h))}</span></div>`).join('')}
  ${r.afterPhoto?`<div class="ba">${r.photo?`<figure><img src="${r.photo}" alt="${esc(t('before'))}"><figcaption>${esc(t('before'))}</figcaption></figure>`:''}<figure><img src="${r.afterPhoto}" alt="${esc(t('after'))}"><figcaption>${esc(t('after'))}</figcaption></figure></div>`:''}
- <div class="card">${tlHTML(r)}</div>${histHTML(r)}${r.status==='resolved'&&own?rateHTML(r):''}<div style="height:8px"></div></div>`}
+ ${histHTML(r)||`<div class="card">${tlHTML(r)}</div>`}${r.status==='resolved'&&own?rateHTML(r):''}<div style="height:8px"></div></div>`}
 function rateHTML(r){const v=r.rating||A.rate;return `<div class="ok col"><b>${esc(t('rateT'))}</b>${r.resolveNote?`<p class="sm" style="margin:0">${esc(t('svc'))}: «${esc(r.resolveNote)}»</p>`:''}
  <div class="stars">${[1,2,3,4,5].map(i=>`<button data-a="star" data-v="${i}" aria-label="${esc(t('star',i))}" ${r.rating?'disabled':''}><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${i<=v?'#F59E0B':'none'}" stroke="${i<=v?'#B26A00':'#9AA3AD'}" stroke-width="1.4" stroke-linejoin="round"/></svg></button>`).join('')}</div>
  ${r.rating?`<p class="sm" style="margin:0">${esc(t('thanks',r.rating))}</p>`:`<button class="btn pri" data-a="rate" data-id="${esc(r.id)}" ${v?'':'disabled'}>${esc(t('sendRate'))}</button>`}
@@ -336,7 +346,7 @@ function mounts(){
   return m});
  CF.mountMap('m-detail',(el)=>{const r=Store.byId(A.detail);if(!r)return null;const m=CF.makeMap(el,{center:[r.lat,r.lng],zoom:17,zoomControl:false,wheel:false});if(!m)return null;m.dragging.disable();CF.markers(m,[r],{sel:r.id});return m});
  CF.mountMap('m-pick',(el,view)=>{
-  const d=A.draft;const m=CF.makeMap(el,{center:d.lat!=null?[d.lat,d.lng]:undefined,zoom:d.lat!=null?18:CF.CFG.zoom});if(!m)return null;
+  const d=A.draft;const m=CF.makeMap(el,{center:d.lat!=null?[d.lat,d.lng]:undefined,zoom:d.lat!=null?18:CF.CFG.zoom,zoomControl:false});if(!m)return null;
   CF.markers(m,Store.active().filter(r=>r.status!=='resolved'));
   const upd=()=>{
    const c=m.getCenter();d.lat=c.lat;d.lng=c.lng;
@@ -421,7 +431,7 @@ appEl.addEventListener('click',async e=>{
  case 'getCode':requestCode();break;
  case 'verify':submitCode();return;
  case 'saveName':saveName();return;
- case 'logout':LS.set('profile',null);A.screen='login';A.phone='';A.err='';break;
+ case 'logout':LS.set('profile',null);useUid('r-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4));A.screen='login';A.phone='';A.err='';break;
  case 'toEdit':A.screen='edit';A.err='';break;
  case 'toProfile':A.screen='home';A.tab='profile';break;
  case 'chPhone':A.screen='pphone';A.phone='';A.err='';break;
@@ -434,8 +444,9 @@ appEl.addEventListener('click',async e=>{
  case 'back':A.screen=A.screen==='detail'?'home':A.ret4?'rep4':back[A.screen]||'home';break;
  case 'chg':A.ret4=true;A.screen=b.dataset.s;break; // "Change" on step 4: go there, come back to step 4
  case 'go':A.screen=b.dataset.s;break;
- case 'locHome':{try{const p=await CF.locate();A.myPos=p;A.keep=true;render();const nm=CF.maps['m-home'];if(nm)nm.setView([p.lat,p.lng],17)}catch(err){toast(err==='denied'?t('geoDenied'):t('geoErr'))}return}
- case 'locPick':locateTo(CF.maps['m-pick']);return;
+ case 'locHome':{b.classList.add('busy');b.setAttribute('aria-busy','true');try{const p=await CF.locate();A.myPos=p;A.keep=true;render();const nm=CF.maps['m-home'];if(nm)nm.setView([p.lat,p.lng],17)}catch(err){toast(err==='denied'?t('geoDenied'):t('geoErr'))}finally{b.classList.remove('busy');b.removeAttribute('aria-busy')}return}
+ case 'locPick':b.classList.add('busy');locateTo(CF.maps['m-pick']).finally(()=>b.classList.remove('busy'));return;
+ case 'zin':case 'zout':{const pm=CF.maps['m-pick'];if(pm){a==='zin'?pm.zoomIn():pm.zoomOut()}return}
  case 'loc':{const d=A.draft;if(d.lat==null)return;A.screen=!d.reopenId&&dupsOf(d).length?'dup':A.ret4?'rep4':'rep3';break}
  case 'cat':A.draft.cat=b.dataset.k;A.keep=true;break;
  case 'hide':A.draft.hide=!A.draft.hide;A.keep=true;break;
@@ -493,4 +504,5 @@ if(navigator.serviceWorker)navigator.serviceWorker.addEventListener('message',e=
 render();
 /* Деректер өзгергенде экран жаңарады. Өтініш толтыру, кіру және профиль экрандарында енгізілген мәтін жоғалмас үшін жаңартпаймыз. */
 Store.init(({first})=>{notifyNew();if(!first&&(DRAFT_SCREENS.includes(A.screen)||AUTH.includes(A.screen)||A.screen==='edit'))return;A.keep=true;render()});
+{const pr=LS.get('profile',null);if(pr&&pr.phone&&pr.firstName&&!pr.uid)saveProfile(pr)}
 })();

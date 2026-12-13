@@ -4,6 +4,16 @@ rules_version = '2';
 // Нақты өнімде операторлар Firebase Authentication арқылы кіруі керек және статусты тек солар өзгерте алуы керек.
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Тұрғын аккаунты: құжат кілті — телефон нөмірінің хэші, ішінде uid және аты.
+    // Демо: SMS шын жіберілмейді, сондықтан ереже тек деректің пішінін тексереді.
+    match /users/{key} {
+      allow read: if true;
+      allow create, update: if request.resource.data.uid is string
+        && request.resource.data.phone is string && request.resource.data.phone.size() == 10
+        && (!('firstName' in request.resource.data) || request.resource.data.firstName.size() <= 30)
+        && (!('lastName' in request.resource.data) || request.resource.data.lastName.size() <= 30);
+      allow delete: if true;
+    }
     match /reports/{reportId} {
       allow read: if true;
       allow create, update: if request.resource.data.id == reportId

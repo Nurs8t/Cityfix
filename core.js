@@ -18,7 +18,7 @@ demoMode:'Демо режимі: Firebase қосылмаған, деректер
 // resident: tabs and home
 tMap:'Карта',tMine:'Өтініштерім',tAlerts:'Хабарламалар',tProfile:'Профиль',hello:'Сәлем!',around:'Айналадағы мәселелер',report:'Хабарлау',nearby:'Жақын маңда',nActive:'{0} белсенді',noActive:'Белсенді өтініш жоқ',
 sup:{one:'{0} қолдау',other:'{0} қолдау'},
-myLoc:'Менің орным',locating:'Орын анықталуда…',geoErr:'Орынды анықтау мүмкін болмады. Картадан өзіңіз белгілеңіз.',geoDenied:'Геолокацияға рұқсат жоқ. Картадан өзіңіз белгілеңіз.',
+myLoc:'Менің орным',mapOff:'Карта жүктелмеді',zoomIn:'Жақындату',zoomOut:'Алыстату',locating:'Орын анықталуда…',geoErr:'Орынды анықтау мүмкін болмады. Картадан өзіңіз белгілеңіз.',geoDenied:'Геолокацияға рұқсат жоқ. Картадан өзіңіз белгілеңіз.',
 myTitle:'Менің өтініштерім',all:'Барлығы',activeL:'Белсенді',resolvedL:'Шешілді',noMine:'Әзірге өтініш жоқ',noMineTx:'Көшеде мәселе көрсеңіз, «Хабарлау» түймесін басыңыз.',reportBtn:'Мәселені хабарлау',supported:'Мен қолдағандар',
 alertsT:'Хабарламалар',noAlerts:'Өтініш жібергенде, оның барысы туралы хабарламалар осында шығады.',newL:'Жаңа',
 // report flow
@@ -53,7 +53,7 @@ nameT:'Атыңызды жазыңыз',nameX:'Басқа тұрғындарға
 nameErr:'Атын 2–30 әріппен жазыңыз: кирилл немесе латын, дефис болады',lastErr:'Тегін 30 әріптен аспай жазыңыз: кирилл немесе латын, дефис болады',
 pushL:'Телефондағы хабарламалар',pushX:'Күйі өзгергенде хабарлама келеді',pushDenied:'Хабарламаларға рұқсат берілмеген. Браузер баптауларынан рұқсат беріңіз.',pushNo:'Бұл браузер хабарламаларды қолдамайды',pushOn:'Хабарламалар қосылды',draftBack:'Аяқталмаған өтініш сақталған. Жалғастыра аласыз.',
 // address search
-searchPh:'Мекенжай, көше немесе аудан',searchLabel:'Мекенжай бойынша іздеу',searchClear:'Тазалау',searching:'Іздеуде…',searchNone:'Ештеңе табылмады. Жазылуын тексеріңіз немесе белгіні картаға қойыңыз.',addrFieldL:'Мәселенің мекенжайы',addrFieldPh:'Көшені және үй нөмірін енгізіңіз',reopenWhyL:'Не дұрыс емес?',reopenWhyPh:'Мәселені қысқаша сипаттаңыз',reopenWhyHint:'Кемінде 5 таңба',histT:'Өтініш тарихы',hv_received:'Өтініш қабылданды',hv_assigned:'«{0}» бөліміне берілді',hv_progress:'Жұмыс басталды',hv_resolved:'Мәселе шешілді',hv_reopened:'Қайта ашылды',hv_reason:'Сіздің себебіңіз: «{0}»',hv_due:'мерзімі: {0}',hv_city:'Қала жауабы',h_reopenedR:'Тұрғын өтінішті қайта ашты: «{0}»',searchErr:'Іздеу қолжетімсіз. Интернетті тексеріп, қайталап көріңіз.',searchRetry:'Қайталау',searchMin:'Кемінде 3 таңба енгізіңіз',
+searchPh:'Мекенжай, көше немесе аудан',searchLabel:'Мекенжай бойынша іздеу',searchClear:'Тазалау',searching:'Іздеуде…',searchNone:'Ештеңе табылмады. Жазылуын тексеріңіз немесе белгіні картаға қойыңыз.',addrFieldL:'Мәселенің мекенжайы',addrFieldPh:'Көшені және үй нөмірін енгізіңіз',reopenWhyL:'Не дұрыс емес?',reopenWhyPh:'Мәселені қысқаша сипаттаңыз',reopenWhyHint:'Кемінде 5 таңба',histT:'Өтініш тарихы',hv_received:'Өтініш қабылданды',hvNow:'қазір',hv_assigned:'«{0}» бөліміне берілді',hv_progress:'Жұмыс басталды',hv_resolved:'Мәселе шешілді',hv_reopened:'Қайта ашылды',hv_reason:'Сіздің себебіңіз: «{0}»',hv_due:'мерзімі: {0}',hv_city:'Қала жауабы',h_reopenedR:'Тұрғын өтінішті қайта ашты: «{0}»',searchErr:'Іздеу қолжетімсіз. Интернетті тексеріп, қайталап көріңіз.',searchRetry:'Қайталау',searchMin:'Кемінде 3 таңба енгізіңіз',
 searchFound:{one:'{0} нәтиже',other:'{0} нәтиже'},
 nearT:'Осы маңдағы өтініштер',nearNone:'Мұнда әзірге өтініш жоқ',nearNoneX:'Мәселе көрсеңіз, бірінші болып хабарлаңыз.',reportHere:'Осы жерден хабарлау',nearClose:'Нәтижелерді жабу',
 // staff panel
@@ -87,7 +87,7 @@ demoMode:'Демо-режим: Firebase не подключён, данные х
 // resident: tabs and home
 tMap:'Карта',tMine:'Мои обращения',tAlerts:'Уведомления',tProfile:'Профиль',hello:'Здравствуйте!',around:'Проблемы рядом',report:'Сообщить',nearby:'Рядом',nActive:'Активных: {0}',noActive:'Активных обращений нет',
 sup:{one:'{0} поддержка',few:'{0} поддержки',many:'{0} поддержек',other:'{0} поддержки'},
-myLoc:'Моё местоположение',locating:'Определяем местоположение…',geoErr:'Не удалось определить местоположение. Отметьте точку на карте.',geoDenied:'Нет доступа к геолокации. Отметьте точку на карте.',
+myLoc:'Моё местоположение',mapOff:'Карта не загрузилась',zoomIn:'Приблизить',zoomOut:'Отдалить',locating:'Определяем местоположение…',geoErr:'Не удалось определить местоположение. Отметьте точку на карте.',geoDenied:'Нет доступа к геолокации. Отметьте точку на карте.',
 myTitle:'Мои обращения',all:'Все',activeL:'Активные',resolvedL:'Решено',noMine:'Пока нет обращений',noMineTx:'Заметили проблему? Нажмите «Сообщить».',reportBtn:'Сообщить о проблеме',supported:'Поддержанные мной',
 alertsT:'Уведомления',noAlerts:'Когда вы отправите обращение, здесь появятся уведомления о ходе работы.',newL:'Новое',
 // report flow
@@ -122,7 +122,7 @@ nameT:'Как вас зовут?',nameX:'Другие жители увидят 
 nameErr:'Введите имя: 2–30 букв, кириллица или латиница, можно дефис',lastErr:'Фамилия: до 30 букв, кириллица или латиница, можно дефис',
 pushL:'Push-уведомления',pushX:'Сообщим, когда изменится статус обращения',pushDenied:'Уведомления запрещены. Разрешите их в настройках браузера.',pushNo:'Этот браузер не поддерживает уведомления',pushOn:'Уведомления включены',draftBack:'Черновик обращения сохранён. Можно продолжить.',
 // address search
-searchPh:'Адрес, улица или район',searchLabel:'Поиск по адресу',searchClear:'Очистить',searching:'Ищем…',searchNone:'Ничего не найдено. Проверьте написание или поставьте метку на карте.',addrFieldL:'Адрес проблемы',addrFieldPh:'Введите улицу и номер дома',reopenWhyL:'Что не так?',reopenWhyPh:'Коротко опишите проблему',reopenWhyHint:'Не меньше 5 символов',histT:'История обращения',hv_received:'Обращение принято',hv_assigned:'Передано в службу «{0}»',hv_progress:'Работы начаты',hv_resolved:'Проблема решена',hv_reopened:'Открыто повторно',hv_reason:'Ваша причина: «{0}»',hv_due:'срок: {0}',hv_city:'Ответ города',h_reopenedR:'Житель открыл обращение повторно: «{0}»',searchErr:'Поиск недоступен. Проверьте интернет и попробуйте ещё раз.',searchRetry:'Повторить',searchMin:'Введите не меньше 3 символов',
+searchPh:'Адрес, улица или район',searchLabel:'Поиск по адресу',searchClear:'Очистить',searching:'Ищем…',searchNone:'Ничего не найдено. Проверьте написание или поставьте метку на карте.',addrFieldL:'Адрес проблемы',addrFieldPh:'Введите улицу и номер дома',reopenWhyL:'Что не так?',reopenWhyPh:'Коротко опишите проблему',reopenWhyHint:'Не меньше 5 символов',histT:'История обращения',hv_received:'Обращение принято',hvNow:'сейчас',hv_assigned:'Передано в службу «{0}»',hv_progress:'Работы начаты',hv_resolved:'Проблема решена',hv_reopened:'Открыто повторно',hv_reason:'Ваша причина: «{0}»',hv_due:'срок: {0}',hv_city:'Ответ города',h_reopenedR:'Житель открыл обращение повторно: «{0}»',searchErr:'Поиск недоступен. Проверьте интернет и попробуйте ещё раз.',searchRetry:'Повторить',searchMin:'Введите не меньше 3 символов',
 searchFound:{one:'Найден {0} результат',few:'Найдено {0} результата',many:'Найдено {0} результатов',other:'Найдено {0} результата'},
 nearT:'Обращения рядом',nearNone:'Здесь пока нет обращений',nearNoneX:'Если видите проблему, сообщите первым.',reportHere:'Сообщить отсюда',nearClose:'Закрыть результаты',
 // staff panel
@@ -156,7 +156,7 @@ demoMode:'Demo mode: Firebase is not connected, data is stored in this browser',
 // resident: tabs and home
 tMap:'Map',tMine:'My reports',tAlerts:'Notifications',tProfile:'Profile',hello:'Hello!',around:'Problems around you',report:'Report',nearby:'Nearby',nActive:'{0} active',noActive:'No active reports',
 sup:{one:'{0} support',other:'{0} supports'},
-myLoc:'My location',locating:'Finding your location…',geoErr:'Couldn’t find your location. Mark the spot on the map.',geoDenied:'Location access is off. Mark the spot on the map.',
+myLoc:'My location',mapOff:'The map could not load',zoomIn:'Zoom in',zoomOut:'Zoom out',locating:'Finding your location…',geoErr:'Couldn’t find your location. Mark the spot on the map.',geoDenied:'Location access is off. Mark the spot on the map.',
 myTitle:'My reports',all:'All',activeL:'Active',resolvedL:'Resolved',noMine:'No reports yet',noMineTx:'Spotted a problem? Tap “Report”.',reportBtn:'Report a problem',supported:'Reports I support',
 alertsT:'Notifications',noAlerts:'After you send a report, updates about it will appear here.',newL:'New',
 // report flow
@@ -191,7 +191,7 @@ nameT:'Your name',nameX:'Other residents will see your name as “Aruzhan S.”.
 nameErr:'Enter 2–30 letters: Cyrillic or Latin, hyphen allowed',lastErr:'Last name: up to 30 letters, Cyrillic or Latin, hyphen allowed',
 pushL:'Push notifications',pushX:'Get notified when a report’s status changes',pushDenied:'Notifications are blocked. Allow them in your browser settings.',pushNo:'This browser doesn’t support notifications',pushOn:'Notifications are on',draftBack:'Your unfinished report was saved. You can continue.',
 // address search
-searchPh:'Address, street or district',searchLabel:'Search by address',searchClear:'Clear',searching:'Searching…',searchNone:'Nothing found. Check the spelling or put the pin on the map.',addrFieldL:'Problem address',addrFieldPh:'Enter street and house number',reopenWhyL:'What’s wrong?',reopenWhyPh:'Briefly describe the problem',reopenWhyHint:'At least 5 characters',histT:'Report history',hv_received:'Report received',hv_assigned:'Assigned to “{0}”',hv_progress:'Work in progress',hv_resolved:'Resolved',hv_reopened:'Reopened',hv_reason:'Your reason: “{0}”',hv_due:'due: {0}',hv_city:'City reply',h_reopenedR:'Resident reopened the report: “{0}”',searchErr:'Search is unavailable. Check your connection and try again.',searchRetry:'Try again',searchMin:'Type at least 3 characters',
+searchPh:'Address, street or district',searchLabel:'Search by address',searchClear:'Clear',searching:'Searching…',searchNone:'Nothing found. Check the spelling or put the pin on the map.',addrFieldL:'Problem address',addrFieldPh:'Enter street and house number',reopenWhyL:'What’s wrong?',reopenWhyPh:'Briefly describe the problem',reopenWhyHint:'At least 5 characters',histT:'Report history',hv_received:'Report received',hvNow:'now',hv_assigned:'Assigned to “{0}”',hv_progress:'Work in progress',hv_resolved:'Resolved',hv_reopened:'Reopened',hv_reason:'Your reason: “{0}”',hv_due:'due: {0}',hv_city:'City reply',h_reopenedR:'Resident reopened the report: “{0}”',searchErr:'Search is unavailable. Check your connection and try again.',searchRetry:'Try again',searchMin:'Type at least 3 characters',
 searchFound:{one:'{0} result',other:'{0} results'},
 nearT:'Reports nearby',nearNone:'No reports here yet',nearNoneX:'If you see a problem, be the first to report it.',reportHere:'Report here',nearClose:'Close results',
 // staff panel
@@ -274,7 +274,7 @@ function locate(){return new Promise((ok,no)=>{if(!navigator.geolocation)return 
 /* ---------- карта (Leaflet + OpenStreetMap) ---------- */
 const maps={};
 function mapAvail(){return typeof window.L!=='undefined'&&window.L.map}
-function makeMap(el,opt={}){if(!mapAvail()){el.innerHTML=`<div class="mapfail">${t('noAddr')}</div>`;return null}
+function makeMap(el,opt={}){if(!mapAvail()){el.innerHTML=`<div class="mapfail">${t('mapOff')}</div>`;return null}
  const m=L.map(el,{zoomControl:opt.zoomControl!==false,attributionControl:true,scrollWheelZoom:opt.wheel!==false}).setView(opt.center||CFG.center||[43.2275,76.902],opt.zoom||CFG.zoom||15);
  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'}).addTo(m);
  return m}
@@ -290,6 +290,9 @@ let tt;function toast(m){let el=document.getElementById('toast');if(!el){el=docu
 
 /* ---------- деректер қоймасы ---------- */
 let me=LS.get('me',null);if(!me){me='r-'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);LS.set('me',me)}
+/* One account per phone number: the number is turned into a short key (not reversible by eye),
+   users/{key} keeps the profile and the account id (uid), so any device that confirms the number gets the same account */
+const phoneKey=ph=>{const s='cityfix:'+String(ph||'').replace(/\D/g,'');const h=seed=>{let x=seed>>>0;for(let i=0;i<s.length;i++){x^=s.charCodeAt(i);x=Math.imul(x,16777619)>>>0}return x.toString(16).padStart(8,'0')};return 'p'+h(2166136261)+h(3355443211)};
 const isFreshReopen=r=>{const h=(r.history||[]).slice(-1)[0];return r.status==='reopened'&&!!h&&h.k==='h_reopened'&&Date.now()-h.t<30000};
 const Store={mode:CFG.firebase?'firebase':'local',list:[],loaded:false,online:true,_cb:null,_db:null,_bc:null,
  init(cb){this._cb=cb;
@@ -304,6 +307,13 @@ const Store={mode:CFG.firebase?'firebase':'local',list:[],loaded:false,online:tr
  async put(r){r.updatedAt=Date.now();if(this.mode==='firebase'){try{if(!navigator.onLine)toast(t('tOffline'));await this._db.collection('reports').doc(r.id).set(r)}catch(e){console.error(e);toast(t('tSaveErr'))}}
   else{const i=this.list.findIndex(x=>x.id===r.id);if(i<0)this.list.push(r);else this.list[i]=r;try{localStorage.setItem('cf_local',JSON.stringify(this.list))}catch(e){toast(t('tSaveErr'))}if(this._bc)this._bc.postMessage('changed');this._cb&&this._cb({first:false,added:[]})}},
  async change(id,fn){const r=this.byId(id);if(!r)return;const c=JSON.parse(JSON.stringify(r));fn(c);await this.put(c)},
+ /* Accounts: Firestore collection "users" when Firebase is on, otherwise this browser only */
+ async getUser(key){if(this.mode==='firebase'&&this._db){try{const d=await Promise.race([this._db.collection('users').doc(key).get(),new Promise((_,no)=>setTimeout(()=>no('timeout'),6000))]);return d.exists?d.data():null}catch(e){console.warn('user read failed',e);return null}}
+  return (LS.get('users',{})||{})[key]||null},
+ async putUser(key,u){u={...u,updatedAt:Date.now()};if(this.mode==='firebase'&&this._db){try{await this._db.collection('users').doc(key).set(u)}catch(e){console.error(e)}return}
+  const all=LS.get('users',{})||{};all[key]=u;LS.set('users',all)},
+ async delUser(key){if(this.mode==='firebase'&&this._db){try{await this._db.collection('users').doc(key).delete()}catch(e){}return}
+  const all=LS.get('users',{})||{};delete all[key];LS.set('users',all)},
  byId(id){return this.list.find(r=>r.id===id)},
  active(){return this.list.filter(r=>!r.mergedInto)}};
 const hist=(r,s,k,p,by)=>{r.history=(r.history||[]).concat([{t:Date.now(),s,k,p:p||{},by}])};
@@ -641,5 +651,5 @@ const isStandalone=()=>matchMedia('(display-mode: standalone)').matches||navigat
 async function promptInstall(){if(!installEvt)return false;installEvt.prompt();try{await installEvt.userChoice}catch(e){}installEvt=null;return true}
 if('serviceWorker' in navigator&&location.protocol!=='file:')window.addEventListener('load',()=>navigator.serviceWorker.register((window.CF_BASE||'')+'sw.js').catch(()=>{}));
 
-window.CF={CFG,LS,DICT,t,tp,get lang(){return lang},setLang,Attempts,mmss,nameOk,capName,pubName,modal,addrSearch,nomGate,ORDER_ALL,isDark,setTheme,CATP,CATDEPT,DEPTS,STC,STP,ORDER,I,esc,ic,sd,fmt,sla,catName,title,deptName,addr,chip,histText,legend,distM,DUP_M,reverseGeocode,locate,maps,makeMap,markers,mountMap,unmountAll,mapAvail,shrink,toast,Store,hist,dupsOf,newId,me,langSeg,themeBtn,get installEvt(){return installEvt},isStandalone,promptInstall};
+window.CF={CFG,LS,DICT,t,tp,get lang(){return lang},setLang,Attempts,mmss,nameOk,capName,pubName,modal,addrSearch,nomGate,ORDER_ALL,isDark,setTheme,CATP,CATDEPT,DEPTS,STC,STP,ORDER,I,esc,ic,sd,fmt,sla,catName,title,deptName,addr,chip,histText,legend,distM,DUP_M,reverseGeocode,locate,maps,makeMap,markers,mountMap,unmountAll,mapAvail,shrink,toast,Store,hist,dupsOf,newId,me,phoneKey,langSeg,themeBtn,get installEvt(){return installEvt},isStandalone,promptInstall};
 })();
