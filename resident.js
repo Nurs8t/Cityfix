@@ -76,7 +76,9 @@ function syncLock(){
    box.innerHTML=`<div role="alert"><b>${esc(t('lockT'))}</b><br><span class="sm">${esc(t('lockX'))}</span></div><span class="cd" id="lockCd"></span>`}
   if(!st.locked&&box.dataset.on){delete box.dataset.on;box.hidden=true;box.innerHTML=''}
   const cd=document.getElementById('lockCd');if(cd)cd.textContent=t('lockLeft',mmss(st.until-Date.now()))}
- ['getCodeBtn','verifyBtn','resendBtn','code'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=st.locked});
+ ['getCodeBtn','resendBtn','code'].forEach(id=>{const el=document.getElementById(id);if(el)el.disabled=st.locked});
+ // Confirm is enabled only for a full 4-digit code; the code is never checked automatically
+ const vb=document.getElementById('verifyBtn');if(vb){const c=document.getElementById('code');vb.disabled=st.locked||(c?c.value:(A.codeIn||'')).length<4}
  return st.locked}
 
 function requestCode(){
@@ -98,7 +100,8 @@ function submitCode(){
  A.codeIn='';
  if(st.locked){A.err='';render();return} // 5th wrong code: render shows the lock
  A.err=tp('badCodeLeft',st.left);setErr('codeErr',A.err);
- const c=document.getElementById('code');if(c){c.value='';c.focus()}}
+ const c=document.getElementById('code');if(c){c.value='';c.focus()}
+ syncLock()}
 // A known phone goes straight in; a new one is asked for a name
 function finishSignIn(){
  const saved=(LS.get('profiles',{})||{})[digits(A.phone)];
@@ -181,7 +184,7 @@ function tabbar(){const u=unread();const b=(k,l,p)=>`<button data-a="tab" data-t
 function banner(){return ''}
 function homeHTML(){const list=Store.active().filter(r=>r.status!=='resolved').sort((a,b)=>b.createdAt-a.createdAt);
  return `<div style="position:relative"><div class="map homemap" id="m-home"></div>
-  <div class="homehead"><div id="s-home" style="width:100%"></div><div class="pillcard" style="padding:6px 14px"><span class="muted xs">${esc(t('hello'))}</span> <b style="font-size:14px">${esc(t('district'))}</b></div></div>
+  <div class="homehead"><div id="s-home" style="width:100%"></div></div>
   <button class="mapbtn" style="bottom:80px" data-a="locHome" aria-label="${esc(t('myLoc'))}">${ic(I.locate,22)}</button>
   <button class="fab" data-a="new">${ic(I.plus,22,'#fff',2.4)}${esc(t('report'))}</button></div>
  <div class="col" style="margin-top:14px">${legend()}${banner()}
@@ -234,13 +237,11 @@ function flowHTML(){const d=A.draft;
   ${d.photo?'':`<p class="muted sm" style="margin:0">${esc(t('photoHint'))}</p>`}
   <button class="btn ${d.photo?'pri':''}" data-a="go" data-s="${A.ret4?'rep4':'rep2'}">${esc(A.ret4?t('doneBtn'):t('next'))}</button></div>`;
  if(A.screen==='rep2')return `<div class="col">${flowHead(2)}<h1 class="h1">${esc(t('whereT'))}</h1>
-  <div class="pickwrap"><div id="s-pick"></div></div>
+  <div class="pickwrap"><label for="q-pick" class="row sm" style="font-weight:600;gap:8px;margin-bottom:6px">${ic(I.pin,18)}${esc(t('addrFieldL'))}</label><div id="s-pick"></div></div>
   <div class="map pickmap" style="position:relative"><div id="m-pick" style="position:absolute;inset:0"></div><div class="crossdot"></div><svg class="crosshair" width="40" height="52" viewBox="0 0 70 90" aria-hidden="true"><path d="M35 2C17 2 3 16 3 34c0 24 32 54 32 54s32-30 32-54C67 16 53 2 35 2z" fill="#D4450C" stroke="#fff" stroke-width="4"/><circle cx="35" cy="33" r="12" fill="#fff"/></svg>
   <button class="mapbtn" style="bottom:12px" data-a="locPick" aria-label="${esc(t('myLoc'))}">${ic(I.locate,22)}</button></div>
   <p class="muted sm" style="margin:0" id="pickhint">${esc(t('moveMap'))}</p>
-  <div class="card col" style="gap:8px"><label for="addrin" class="row sm" style="font-weight:600;gap:8px">${ic(I.pin,18)}${esc(t('addr'))}</label>
-   <input id="addrin" class="fld" type="text" maxlength="200" autocomplete="street-address" value="${esc(d.addr||'')}" placeholder="${esc(t(d.addr?'addrPh':'addrLoading'))}">
-   <span class="muted xs" id="pickcoord">${d.lat!=null?d.lat.toFixed(5)+', '+d.lng.toFixed(5):''}</span></div>
+  <span class="muted xs" id="pickcoord">${d.lat!=null?d.lat.toFixed(5)+', '+d.lng.toFixed(5):''}</span>
   <button class="btn pri" data-a="loc">${esc(A.ret4?t('doneBtn'):t('confirmPlace'))}</button></div>`;
  if(A.screen==='dup'){const ds=dupsOf(d);return `<div class="col">${flowHead(0)}<span class="ico" style="background:var(--info);width:52px;height:52px;border-radius:26px">${ic(I.people,26)}</span><h2 class="h2" style="font-size:22px">${esc(t('dupT'))}</h2>
   <p class="muted sm" style="margin:0">${esc(t('dupTx'))}</p>
@@ -270,6 +271,26 @@ function tlHTML(r){
   const sub=s==='assigned'&&r.dept&&i<=idx?deptName(r.dept)+' · '+when(s):i<=idx?when(s):s==='resolved'?t('photoWill'):'';
   const dot=done?ic(I.check,12,'#fff',3.4):rop?ic(I.reopen,12,'#fff',3):cur?ic(I.clock,12,'#0F172A',3):'';
   return `<div><div class="mk"><span class="dot ${done?'done':rop?'rop':cur?'cur':''}">${dot}</span>${i<3?'<span class="ln"></span>':''}</div><div class="tx"><b style="${i>idx?'color:var(--muted)':''}">${esc(t('st')[s])}</b>${sub?`<br><span class="muted xs">${esc(sub)}</span>`:''}</div></div>`}).join('')}</div>`}
+/* Event list in resident wording, newest first. Old reports (no reason / photo in history) still render. */
+function histHTML(r){
+ const hs=r.history||[],lastRes=hs.map(h=>h.s).lastIndexOf('resolved');
+ const list=hs.map((h,i)=>({h,i})).filter(o=>['received','assigned','progress','resolved','reopened'].includes(o.h.s)).reverse();
+ if(!list.length)return '';
+ const rows=list.map(({h,i},n)=>{
+  const p=h.p||{};let name,body='';
+  if(h.s==='received')name=t('hv_received');
+  else if(h.s==='assigned'){name=t('hv_assigned',deptName(p.dept)||t('tbd'));if(p.due)body=`<span class="muted xs">${esc(t('hv_due',sd(p.due)))}</span>`}
+  else if(h.s==='progress')name=t('hv_progress');
+  else if(h.s==='resolved'){
+   name=t('hv_resolved');
+   const note=p.note||(i===lastRes?r.resolveNote:''),photo=p.afterPhoto||(i===lastRes?r.afterPhoto:'');
+   if(note)body+=`<span class="sm">${esc(note)}</span>`;
+   if(photo)body+=`<button type="button" class="hthumb" data-zoom><img src="${esc(photo)}" alt="${esc(t('after'))}"></button>`}
+  else{name=t('hv_reopened');if(p.reason)body=`<p class="hq">${esc(t('hv_reason',p.reason))}</p>`}
+  const red=h.s==='reopened',done=!red&&(n>0||h.s==='resolved');
+  const dot=red?ic(I.reopen,12,'#fff',3):done?ic(I.check,12,'#fff',3.4):ic(I.clock,12,'#0F172A',3);
+  return `<div><div class="mk"><span class="dot ${red?'rop':done?'done':'cur'}">${dot}</span>${n<list.length-1?'<span class="ln"></span>':''}</div><div class="tx"><b style="${red?'color:var(--err)':''}">${esc(name)}</b><span class="muted xs when">${esc(fmt(h.t))}</span>${body}</div></div>`}).join('');
+ return `<section class="card" aria-labelledby="histT"><h2 class="h2" id="histT" style="margin-bottom:10px">${esc(t('histT'))}</h2><div class="tl htl">${rows}</div></section>`}
 function detailHTML(r){if(!r)return `<div class="empty">${esc(t('notFound'))}</div>`;const own=r.author===me,sup=(r.supporters||[]).includes(me);const notes=(r.history||[]).filter(h=>h.by==='staff'&&!h.s);
  return `<div class="hero">${r.photo?`<img src="${r.photo}" alt="${esc(t('photoAlt'))}">`:`<div style="height:100%;display:grid;place-items:center">${ic(CATP[r.cat],64,'#DCE3EA',1.5)}</div>`}<button class="ibtn" data-a="back" aria-label="${esc(t('back'))}">${ic(I.back,20)}</button></div>
  <div class="sheet col"><div class="row" style="gap:8px">${chip(r.status)}<span class="muted xs">${esc(t('cNo'))} ${esc(r.id)}</span></div><h1 class="h1" style="font-size:24px">${esc(title(r))}</h1>
@@ -279,7 +300,7 @@ function detailHTML(r){if(!r)return `<div class="empty">${esc(t('notFound'))}</d
  ${!own&&r.status!=='resolved'?`<button class="btn ${sup?'':'pri'}" data-a="support" data-id="${esc(r.id)}" ${sup?'disabled':''}>${esc(sup?t('youSup'):t('meToo'))}</button>`:''}
  ${notes.map(h=>`<div class="card row" style="align-items:flex-start;background:var(--paper)"><span class="ico" style="background:#1D4ED8;color:#fff;width:36px;height:36px">${ic(I.msg,18)}</span><span><span class="muted xs">${esc(t('city'))} · ${esc(fmt(h.t))}</span><br>${esc(histText(h))}</span></div>`).join('')}
  ${r.afterPhoto?`<div class="ba">${r.photo?`<figure><img src="${r.photo}" alt="${esc(t('before'))}"><figcaption>${esc(t('before'))}</figcaption></figure>`:''}<figure><img src="${r.afterPhoto}" alt="${esc(t('after'))}"><figcaption>${esc(t('after'))}</figcaption></figure></div>`:''}
- <div class="card">${tlHTML(r)}</div>${r.status==='resolved'&&own?rateHTML(r):''}<div style="height:8px"></div></div>`}
+ <div class="card">${tlHTML(r)}</div>${histHTML(r)}${r.status==='resolved'&&own?rateHTML(r):''}<div style="height:8px"></div></div>`}
 function rateHTML(r){const v=r.rating||A.rate;return `<div class="ok col"><b>${esc(t('rateT'))}</b>${r.resolveNote?`<p class="sm" style="margin:0">${esc(t('svc'))}: «${esc(r.resolveNote)}»</p>`:''}
  <div class="stars">${[1,2,3,4,5].map(i=>`<button data-a="star" data-v="${i}" aria-label="${esc(t('star',i))}" ${r.rating?'disabled':''}><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3L2.9 9.5l6.3-.9z" fill="${i<=v?'#F59E0B':'none'}" stroke="${i<=v?'#B26A00':'#9AA3AD'}" stroke-width="1.4" stroke-linejoin="round"/></svg></button>`).join('')}</div>
  ${r.rating?`<p class="sm" style="margin:0">${esc(t('thanks',r.rating))}</p>`:`<button class="btn pri" data-a="rate" data-id="${esc(r.id)}" ${v?'':'disabled'}>${esc(t('sendRate'))}</button>`}
@@ -289,15 +310,14 @@ function rateHTML(r){const v=r.rating||A.rate;return `<div class="ok col"><b>${e
 let pickTimer=null,pickSkip=0; // pickSkip: until this time a map jump must not overwrite the address
 const searchInst={};
 // Mount the shared address-search combobox into #hostId; its text/results live in A.search[key]
-function mountSearch(hostId,id,key,onSelect,onClear){
+function mountSearch(hostId,id,key,onSelect,onClear,extra){
  if(searchInst[key]){searchInst[key].destroy();searchInst[key]=null}
  const host=document.getElementById(hostId);if(!host)return;
- searchInst[key]=CF.addrSearch(host,{id,state:A.search[key],onSelect,onClear})}
+ searchInst[key]=CF.addrSearch(host,Object.assign({id,state:A.search[key],onSelect,onClear},extra))}
 // A place chosen in step 2: move the pin there and fill the address
 function pickPlace(p){
  const d=A.draft;if(!d)return;
- d.lat=p.lat;d.lng=p.lng;d.addr=p.addr;pickSkip=Date.now()+1500;
- const ai=document.getElementById('addrin');if(ai){ai.value=p.addr||'';ai.placeholder=t('addrPh')}
+ d.lat=p.lat;d.lng=p.lng;d.addr=p.addr;pickSkip=Date.now()+1500; // the field already shows p.addr (fillText)
  const pc=document.getElementById('pickcoord');if(pc)pc.textContent=p.lat.toFixed(5)+', '+p.lng.toFixed(5);
  const m=CF.maps['m-pick'];if(m)m.setView([p.lat,p.lng],18,{animate:false});
  saveDraft()}
@@ -306,7 +326,9 @@ const placeIcon=()=>L.divIcon({className:'stpin',iconSize:[34,44],iconAnchor:[17
 function flyToPlace(m,s){if(s.bounds)m.fitBounds(s.bounds,{maxZoom:17,padding:[30,30]});else m.setView([s.lat,s.lng],17)}
 function mounts(){
  mountSearch('s-home','q-home','home',p=>{A.sr={sel:p,fly:true};render()},()=>{A.sr=null;A.keep=true;render();const q=document.getElementById('q-home');if(q)q.focus()});
- mountSearch('s-pick','q-pick','pick',pickPlace,null);
+ // Step 2: ONE field = current address. Typing searches; free text stays as the address; × clears it (pin stays)
+ if(A.draft&&document.getElementById('s-pick'))A.search.pick.q=A.draft.addr||'';
+ mountSearch('s-pick','q-pick','pick',pickPlace,()=>{if(A.draft){A.draft.addr=null;saveDraft()}},{noAriaLabel:true,placeholder:t('addrFieldPh'),fillText:p=>p.addr||p.label,onText:v=>{if(A.draft){A.draft.addr=v.trim()||null;saveDraft()}}});
  CF.mountMap('m-home',(el,view)=>{const m=CF.makeMap(el,{zoomControl:false,center:view?view.c:(A.myPos?[A.myPos.lat,A.myPos.lng]:undefined),zoom:view?view.z:undefined});if(!m)return null;CF.markers(m,Store.active(),{onClick:id=>go({screen:'detail',detail:id})});if(A.myPos)L.circleMarker([A.myPos.lat,A.myPos.lng],{radius:7,color:'#fff',weight:3,fillColor:'#1D4ED8',fillOpacity:1}).addTo(m);
   if(A.sr&&A.sr.sel){ // temporary marker for the searched place
    L.marker([A.sr.sel.lat,A.sr.sel.lng],{icon:placeIcon(),interactive:false,keyboard:false}).addTo(m);
@@ -321,12 +343,12 @@ function mounts(){
    const pc=document.getElementById('pickcoord');if(pc)pc.textContent=c.lat.toFixed(5)+', '+c.lng.toFixed(5);
    if(Date.now()<pickSkip)return; // the address came from a search result
    d.addr=null;
-   const ai=document.getElementById('addrin');if(ai){ai.value='';ai.placeholder=t('addrLoading')}
+   if(searchInst.pick)searchInst.pick.setValue('',t('addrLoading'));
    clearTimeout(pickTimer);
    pickTimer=setTimeout(async()=>{ // dragging the pin still reverse-geocodes
     const s=await CF.reverseGeocode(c.lat,c.lng);
     if(d!==A.draft||d.lat!==c.lat)return;
-    d.addr=s;const a=document.getElementById('addrin');if(a){a.value=s||'';a.placeholder=t('addrPh')}},700)};
+    d.addr=s;if(searchInst.pick)searchInst.pick.setValue(s||'',t('addrFieldPh'))},700)};
   m.on('moveend',upd);if(d.lat==null){upd();locateTo(m)}else if(!d.addr)upd();return m});
  CF.unmountAll()}
 async function locateTo(m){const hint=document.getElementById('pickhint');if(hint)hint.textContent=t('locating');try{const p=await CF.locate();A.myPos=p;if(m)m.setView([p.lat,p.lng],18);if(hint)hint.textContent=t('moveMap')}catch(e){if(hint)hint.textContent=e==='denied'?t('geoDenied'):t('geoErr')}}
@@ -356,8 +378,10 @@ function askReopen(id){
   CF.modal({title:t('reopenLateT'),text:t('reopenLateX'),okLabel:t('reopenNew'),onOk:()=>{
    newDraft();Object.assign(A.draft,{lat:r.lat,lng:r.lng,addr:r.addr,cat:r.cat,desc:r.desc||'',hide:!!r.hide});render()}});
   return}
- CF.modal({title:t('reopenModalT',r.id),text:t('reopenModalX'),okLabel:t('reopenYes'),onOk:()=>{
-  A.draft={photo:r.photo||null,lat:r.lat,lng:r.lng,addr:r.addr||null,cat:r.cat,desc:r.desc||'',hide:!!r.hide,reopenId:r.id};
+ CF.modal({title:t('reopenModalT',r.id),text:t('reopenModalX'),okLabel:t('reopenYes'),
+  field:{label:t('reopenWhyL'),placeholder:t('reopenWhyPh'),hint:t('reopenWhyHint'),min:5,max:300}, // required reason
+  onOk:why=>{
+  A.draft={photo:r.photo||null,lat:r.lat,lng:r.lng,addr:r.addr||null,cat:r.cat,desc:r.desc||'',hide:!!r.hide,reopenId:r.id,reopenReason:String(why||'').slice(0,300)};
   A.search.pick={};A.ret4=false;A.screen='rep4';render()}})}
 // Update the SAME report: same id, supports kept, rating cleared, new 3-day deadline
 async function submitReopen(d){
@@ -367,8 +391,15 @@ async function submitReopen(d){
  await Store.change(r.id,c=>{
   if(c.cat!==d.cat)c.dept='';
   Object.assign(c,{status:'reopened',photo:d.photo,lat:d.lat,lng:d.lng,addr:d.addr||null,cat:d.cat,desc:(d.desc||'').trim(),hide:d.hide,rating:null,deadline:now+3*864e5,reopenedAt:now,reopenCount:(c.reopenCount||0)+1});
-  delete c.resolvedAt;delete c.resolveNote;delete c.afterPhoto; // the earlier fix stays in the history only
-  hist(c,'reopened','h_reopened',{},'resident')});
+  // Keep the earlier fix: move its note and "after" photo into the last "resolved" history entry
+  const hs=c.history||[];
+  for(let i=hs.length-1;i>=0;i--)if(hs[i].s==='resolved'){
+   const p=Object.assign({},hs[i].p);
+   if(!p.note&&c.resolveNote)p.note=c.resolveNote;
+   if(c.afterPhoto)p.afterPhoto=c.afterPhoto;
+   hs[i].p=p;break}
+  delete c.resolvedAt;delete c.resolveNote;delete c.afterPhoto; // cleared for the new cycle
+  hist(c,'reopened','h_reopened',{reason:d.reopenReason||''},'resident')});
  A.justSent=r.id;A.justKind='reopen';A.draft=null;A.screen='sent';toast(t('tReopened'))}
 async function submitNew(d){
  const now=Date.now(),rid=newId();
@@ -427,13 +458,12 @@ appEl.addEventListener('click',async e=>{
 appEl.addEventListener('input',e=>{
  const x=e.target;
  if(x.id==='desc'&&A.draft){A.draft.desc=x.value;saveDraft()}
- else if(x.id==='addrin'&&A.draft){A.draft.addr=x.value.trim()||null;saveDraft()} // manual address edit
  else if(x.id==='phone'){
   A.phone=digits(x.value);const f=fmtPhone(A.phone);if(x.value!==f)x.value=f;
   A.err='';setErr('phoneErr','');syncLock()}
  else if(x.id==='code'){
   x.value=x.value.replace(/\D/g,'').slice(0,4);A.codeIn=x.value;A.err='';setErr('codeErr','');
-  if(A.codeIn.length===4)submitCode()}
+  syncLock()} // only refreshes the Confirm button; the code is checked on button press
  else if(['fn','ln','efn','eln'].includes(x.id)){setErr(x.id+'Err','');x.setAttribute('aria-invalid','false')}});
 appEl.addEventListener('keydown',e=>{
  if(e.key!=='Enter')return;
