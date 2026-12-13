@@ -5,7 +5,14 @@
  *    бөлімінен firebaseConfig объектісін көшіріп, төмендегі firebase: null орнына қойыңыз.
  */
 window.CITYFIX_CONFIG = {
-  firebase: null,
+  firebase: {
+    apiKey: "AIzaSyBOILG8S2AeD9NT85ffeB57M7MqSnmiVa4",
+    authDomain: "cityfix-9b955.firebaseapp.com",
+    projectId: "cityfix-9b955",
+    storageBucket: "cityfix-9b955.firebasestorage.app",
+    messagingSenderId: "260575385804",
+    appId: "1:260575385804:web:dbc4b32db783c9bd774a69"
+  },
   /* Мысалы:
   firebase: {
     apiKey: "AIza...",
