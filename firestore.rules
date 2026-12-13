@@ -1,14 +1,14 @@
 rules_version = '2';
 // CityFix демо ережелері. Firebase Console → Firestore Database → Rules бетіне көшіріп, Publish басыңыз.
-// Ескерту: демода қала қызметінің панеліне кіру паролі жоқ. Нақты өнімде операторлар
-// Firebase Authentication арқылы кіруі керек және статусты тек солар өзгерте алуы керек.
+// Ескерту: /staff/ панеліндегі кіру (operator@cityfix.kz) тек демо үшін, құпиясөз браузер кодында тұр.
+// Нақты өнімде операторлар Firebase Authentication арқылы кіруі керек және статусты тек солар өзгерте алуы керек.
 service cloud.firestore {
   match /databases/{database}/documents {
     match /reports/{reportId} {
       allow read: if true;
       allow create, update: if request.resource.data.id == reportId
         && request.resource.data.cat in ['road','light','trash','play','green','water','snow','other']
-        && request.resource.data.status in ['received','assigned','progress','resolved']
+        && request.resource.data.status in ['received','assigned','progress','resolved','reopened']
         && request.resource.data.lat is number
         && request.resource.data.lng is number
         && (!('desc' in request.resource.data) || request.resource.data.desc.size() <= 500);

@@ -9,19 +9,30 @@
 
 > **2.0 нұсқа (13 желтоқсан 2026):** дизайн Figma-дағы «CityFix 2.0» стиліне көшірілді — көк градиент, қызғылт-сары негізгі батырма (#D4450C, WCAG 4.5:1), Montserrat + Inter, дөңгелек батырмалар, жүзіп тұратын «шыны» мәзір. Оператор панелінде: бірнеше өтінішті бірден тағайындау, «кейін» фотосымен ғана жабу, жылдам жауап үлгілері.
 
+## What's new in 2.1
+
+- **Translations rewritten** (kk default, ru, en) with one glossary: report = өтініш / обращение / report; support = "Me too (+1)"; statuses Received, Assigned, In progress, Resolved, Reopened. Every key exists in all three languages.
+- **Name at sign-up**: after the SMS code a new phone gets a "Your name" screen (first name 2-30 letters, optional last name). Everyone else sees "Aruzhan S."; each report stores an `authorName` snapshot. "Hide my name" still works.
+- **SMS code lockout**: wrong code shows the attempts left; after 5 wrong codes the number is blocked for 45 minutes (stored in localStorage per phone number, live mm:ss countdown, also on the phone screen).
+- **Address search** (Nominatim, 600 ms debounce, min 3 chars, 1 request/second, cache, aborts stale requests) on the home map with a "Reports nearby" list, and in report step 2 (moves the pin, fills the address; the address can also be typed by hand).
+- **Reopen**: "Problem still there? Reopen" (notifications and report page) asks for confirmation, then opens step 4 with everything prefilled. The same report is updated: status `reopened`, +3 days deadline, supports kept, rating cleared. Allowed for 7 days after the fix. New status colour #DC2626.
+- **Profile editing**: change the name (once per 30 days, with confirmation) and the phone number (new SMS code, same lockout).
+- **Separate staff panel** at `/staff/` (no link from the resident app, `noindex`). Staff login with a 5-attempt / 15-minute lock, session in sessionStorage, logout button. Demo account: `operator@cityfix.kz` / `CityFix2026!` (defined in `dashboard.js`; the real product must use Firebase Authentication).
+- **Layout is stable across languages** in the staff panel: fixed widths, fixed table columns, ellipsis with tooltips.
+
 ## GitHub Pages-ке шығару (Netlify орнына)
 1. github.com → New repository → `cityfix` → **Public** → Create.
 2. «uploading an existing file» → осы папканың **ішіндегі** барлық файлдарды (`icons` папкасымен бірге) сүйреп тастаңыз → Commit.
 3. Settings → Pages → Deploy from a branch → `main` / `(root)` → Save.
-4. 1–2 минуттан кейін: `https://ЛОГИН.github.io/cityfix/` (тұрғын) және `.../dashboard.html` (оператор).
+4. 1–2 минуттан кейін: `https://ЛОГИН.github.io/cityfix/` (тұрғын) және `.../staff/` (оператор).
 
 ## Файлдар
 
 | Файл | Не үшін |
 |---|---|
 | `index.html`, `resident.js` | Тұрғынның мобильді қосымшасы |
-| `dashboard.html`, `dashboard.js` | Қала қызметінің панелі (оператор) |
-| `core.js` | Ортақ код: аудармалар, деректер, карта, GPS, фото |
+| `staff/index.html`, `staff/staff.css`, `dashboard.js` | Қала қызметінің панелі (оператор), мекенжайы `/staff/`. Логикасы түбірдегі `dashboard.js` файлында |
+| `core.js` | Ортақ код: аудармалар (kk/ru/en), деректер, карта, GPS, фото, мекенжай іздеу, диалог, әрекет шектеуі |
 | `style.css` | Дизайн (Figma-дағы түстер мен шрифт) |
 | `config.js` | **Firebase кілттері осында қойылады** |
 | `manifest.webmanifest`, `sw.js`, `icons/` | PWA: орнату, иконка, офлайн |
@@ -39,9 +50,9 @@
 4. Телефоннан осы сілтемені ашыңыз:
    - **Android (Chrome):** Профиль → «Қосымшаны телефонға орнату» немесе мәзір → «Install app».
    - **iPhone (Safari):** «Бөлісу» → «Басты экранға қосу».
-5. Компьютерден `https://...netlify.app/dashboard.html` ашыңыз — бұл қала қызметінің панелі.
+5. Компьютерден `https://...netlify.app/staff/` ашыңыз — бұл қала қызметінің панелі.
 
-> Firebase қосылмаған кезде қосымша **демо режимде** жұмыс істейді: деректер сол браузерде сақталады. Бір компьютердің екі қойындысында (`index.html` және `dashboard.html`) бір-бірін бірден көреді. Телефон мен ноутбук арасында ортақ деректер үшін 2-қадамды жасаңыз.
+> Firebase қосылмаған кезде қосымша **демо режимде** жұмыс істейді: деректер сол браузерде сақталады. Бір компьютердің екі қойындысында (`index.html` және `staff/`) бір-бірін бірден көреді. Телефон мен ноутбук арасында ортақ деректер үшін 2-қадамды жасаңыз.
 
 ## 2-қадам. Firebase қосу — ортақ деректер (10 минут, тегін)
 
@@ -69,7 +80,7 @@
 
 ## 3-қадам. Қорғауда көрсету (2 минут)
 
-1. Ноутбукта `dashboard.html`, телефонда орнатылған CityFix қосымшасы ашық тұрады.
+1. Ноутбукта `/staff/` (operator@cityfix.kz), телефонда орнатылған CityFix қосымшасы ашық тұрады.
 2. Телефонда **«Хабарлау»** → **«Суретке түсіру»** (шын камера) → **«Келесі»**.
 3. Карта телефонның **GPS-ы бойынша** өз орныңызды көрсетеді, мекенжай өзі шығады → **«Осы орынды растау»**.
 4. Жақын жерде өтініш болса, жүйе дубликатты ұсынады → «Жоқ, бұл басқа мәселе» → санат → **«Өтінішті жіберу»**.
@@ -82,7 +93,7 @@
 cd cityfix-pwa
 python -m http.server 8000
 ```
-Браузерде `http://localhost:8000/index.html` және `http://localhost:8000/dashboard.html`.
+Браузерде `http://localhost:8000/index.html` және `http://localhost:8000/staff/`.
 (`index.html`-ді файл ретінде тікелей ашпаңыз — PWA мен GPS жергілікті серверсіз дұрыс жұмыс істемейді.)
 
 ## Шектеулер (мұғалімге айтуға болады)
