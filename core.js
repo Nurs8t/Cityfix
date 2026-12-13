@@ -53,7 +53,7 @@ nameT:'Атыңызды жазыңыз',nameX:'Басқа тұрғындарға
 nameErr:'Атын 2–30 әріппен жазыңыз: кирилл немесе латын, дефис болады',lastErr:'Тегін 30 әріптен аспай жазыңыз: кирилл немесе латын, дефис болады',
 pushL:'Телефондағы хабарламалар',pushX:'Күйі өзгергенде хабарлама келеді',pushDenied:'Хабарламаларға рұқсат берілмеген. Браузер баптауларынан рұқсат беріңіз.',pushNo:'Бұл браузер хабарламаларды қолдамайды',pushOn:'Хабарламалар қосылды',draftBack:'Аяқталмаған өтініш сақталған. Жалғастыра аласыз.',
 // address search
-searchPh:'Мекенжай, көше немесе аудан',searchLabel:'Мекенжай бойынша іздеу',searchClear:'Тазалау',searching:'Іздеуде…',searchNone:'Ештеңе табылмады. Басқаша жазып көріңіз.',searchErr:'Іздеу қолжетімсіз. Интернетті тексеріп, қайталап көріңіз.',searchRetry:'Қайталау',searchMin:'Кемінде 3 таңба енгізіңіз',
+searchPh:'Мекенжай, көше немесе аудан',searchLabel:'Мекенжай бойынша іздеу',searchClear:'Тазалау',searching:'Іздеуде…',searchNone:'Ештеңе табылмады. Жазылуын тексеріңіз немесе белгіні картаға қойыңыз.',addrFieldL:'Мәселенің мекенжайы',addrFieldPh:'Көшені және үй нөмірін енгізіңіз',reopenWhyL:'Не дұрыс емес?',reopenWhyPh:'Мәселені қысқаша сипаттаңыз',reopenWhyHint:'Кемінде 5 таңба',histT:'Өтініш тарихы',hv_received:'Өтініш қабылданды',hv_assigned:'«{0}» бөліміне берілді',hv_progress:'Жұмыс басталды',hv_resolved:'Мәселе шешілді',hv_reopened:'Қайта ашылды',hv_reason:'Сіздің себебіңіз: «{0}»',hv_due:'мерзімі: {0}',hv_city:'Қала жауабы',h_reopenedR:'Тұрғын өтінішті қайта ашты: «{0}»',searchErr:'Іздеу қолжетімсіз. Интернетті тексеріп, қайталап көріңіз.',searchRetry:'Қайталау',searchMin:'Кемінде 3 таңба енгізіңіз',
 searchFound:{one:'{0} нәтиже',other:'{0} нәтиже'},
 nearT:'Осы маңдағы өтініштер',nearNone:'Мұнда әзірге өтініш жоқ',nearNoneX:'Мәселе көрсеңіз, бірінші болып хабарлаңыз.',reportHere:'Осы жерден хабарлау',nearClose:'Нәтижелерді жабу',
 // staff panel
@@ -122,7 +122,7 @@ nameT:'Как вас зовут?',nameX:'Другие жители увидят 
 nameErr:'Введите имя: 2–30 букв, кириллица или латиница, можно дефис',lastErr:'Фамилия: до 30 букв, кириллица или латиница, можно дефис',
 pushL:'Push-уведомления',pushX:'Сообщим, когда изменится статус обращения',pushDenied:'Уведомления запрещены. Разрешите их в настройках браузера.',pushNo:'Этот браузер не поддерживает уведомления',pushOn:'Уведомления включены',draftBack:'Черновик обращения сохранён. Можно продолжить.',
 // address search
-searchPh:'Адрес, улица или район',searchLabel:'Поиск по адресу',searchClear:'Очистить',searching:'Ищем…',searchNone:'Ничего не найдено. Попробуйте изменить запрос.',searchErr:'Поиск недоступен. Проверьте интернет и попробуйте ещё раз.',searchRetry:'Повторить',searchMin:'Введите не меньше 3 символов',
+searchPh:'Адрес, улица или район',searchLabel:'Поиск по адресу',searchClear:'Очистить',searching:'Ищем…',searchNone:'Ничего не найдено. Проверьте написание или поставьте метку на карте.',addrFieldL:'Адрес проблемы',addrFieldPh:'Введите улицу и номер дома',reopenWhyL:'Что не так?',reopenWhyPh:'Коротко опишите проблему',reopenWhyHint:'Не меньше 5 символов',histT:'История обращения',hv_received:'Обращение принято',hv_assigned:'Передано в службу «{0}»',hv_progress:'Работы начаты',hv_resolved:'Проблема решена',hv_reopened:'Открыто повторно',hv_reason:'Ваша причина: «{0}»',hv_due:'срок: {0}',hv_city:'Ответ города',h_reopenedR:'Житель открыл обращение повторно: «{0}»',searchErr:'Поиск недоступен. Проверьте интернет и попробуйте ещё раз.',searchRetry:'Повторить',searchMin:'Введите не меньше 3 символов',
 searchFound:{one:'Найден {0} результат',few:'Найдено {0} результата',many:'Найдено {0} результатов',other:'Найдено {0} результата'},
 nearT:'Обращения рядом',nearNone:'Здесь пока нет обращений',nearNoneX:'Если видите проблему, сообщите первым.',reportHere:'Сообщить отсюда',nearClose:'Закрыть результаты',
 // staff panel
@@ -191,7 +191,7 @@ nameT:'Your name',nameX:'Other residents will see your name as “Aruzhan S.”.
 nameErr:'Enter 2–30 letters: Cyrillic or Latin, hyphen allowed',lastErr:'Last name: up to 30 letters, Cyrillic or Latin, hyphen allowed',
 pushL:'Push notifications',pushX:'Get notified when a report’s status changes',pushDenied:'Notifications are blocked. Allow them in your browser settings.',pushNo:'This browser doesn’t support notifications',pushOn:'Notifications are on',draftBack:'Your unfinished report was saved. You can continue.',
 // address search
-searchPh:'Address, street or district',searchLabel:'Search by address',searchClear:'Clear',searching:'Searching…',searchNone:'Nothing found. Try a different search.',searchErr:'Search is unavailable. Check your connection and try again.',searchRetry:'Try again',searchMin:'Type at least 3 characters',
+searchPh:'Address, street or district',searchLabel:'Search by address',searchClear:'Clear',searching:'Searching…',searchNone:'Nothing found. Check the spelling or put the pin on the map.',addrFieldL:'Problem address',addrFieldPh:'Enter street and house number',reopenWhyL:'What’s wrong?',reopenWhyPh:'Briefly describe the problem',reopenWhyHint:'At least 5 characters',histT:'Report history',hv_received:'Report received',hv_assigned:'Assigned to “{0}”',hv_progress:'Work in progress',hv_resolved:'Resolved',hv_reopened:'Reopened',hv_reason:'Your reason: “{0}”',hv_due:'due: {0}',hv_city:'City reply',h_reopenedR:'Resident reopened the report: “{0}”',searchErr:'Search is unavailable. Check your connection and try again.',searchRetry:'Try again',searchMin:'Type at least 3 characters',
 searchFound:{one:'{0} result',other:'{0} results'},
 nearT:'Reports nearby',nearNone:'No reports here yet',nearNoneX:'If you see a problem, be the first to report it.',reportHere:'Report here',nearClose:'Close results',
 // staff panel
@@ -254,7 +254,7 @@ const title=r=>(t('cats')[r.cat]||t('cats').other)[1];
 const deptName=d=>d?(t('depts')[d]||d):'';
 const addr=r=>r.addr||t('noAddr');
 const chip=s=>`<span class="chip st-${s}">${ic(STP[s],12,s==='progress'?'#0F172A':'#fff',3)}${t('st')[s]}</span>`;
-const histText=h=>{if(!h.k)return h.text||'';const p=h.p||{};switch(h.k){case 'h_assigned':return t('h_assigned',deptName(p.dept),p.due?sd(p.due):'');case 'h_resolved':return t('h_resolved',p.note||t('defRes'));case 'h_note':return p.text||'';case 'h_rated':return t('h_rated',p.n);case 'h_mergedIn':case 'h_mergedTo':return t(h.k,p.id);default:return t(h.k)}};
+const histText=h=>{if(!h.k)return h.text||'';const p=h.p||{};switch(h.k){case 'h_assigned':return t('h_assigned',deptName(p.dept),p.due?sd(p.due):'');case 'h_resolved':return t('h_resolved',p.note||t('defRes'));case 'h_note':return p.text||'';case 'h_rated':return t('h_rated',p.n);case 'h_mergedIn':case 'h_mergedTo':return t(h.k,p.id);case 'h_reopened':return p.reason?t('h_reopenedR',p.reason):t('h_reopened');default:return t(h.k)}};
 const legend=()=>`<div class="legend">${ORDER_ALL.map(s=>`<span><i style="background:${STC[s]}"></i>${t('st')[s]}</span>`).join('')}</div>`;
 
 /* ---------- гео ---------- */
@@ -346,36 +346,117 @@ const pubName=p=>{if(!p||!p.firstName)return'';const l=String(p.lastName||'').tr
 
 /* ---------- confirm modal (focus trap, Esc closes, aria-modal) ---------- */
 let modalClose=null;
-function modal({title,text,okLabel,cancelLabel,onOk,onCancel}){
+function modal({title,text,okLabel,cancelLabel,onOk,onCancel,field}){
  if(modalClose)modalClose(false);
  const prev=document.activeElement,id='md'+Date.now();
  const host=document.createElement('div');host.className='modalwrap';
  host.innerHTML=`<div class="scrim2" data-m="no"></div><div class="modal" role="dialog" aria-modal="true" aria-labelledby="${id}t" aria-describedby="${id}x">
   <h2 class="h2" id="${id}t">${esc(title)}</h2><p class="muted" id="${id}x" style="margin:0">${esc(text)}</p>
+  ${field?`<div class="col" style="gap:6px"><label for="${id}f" style="font-weight:600">${esc(field.label)}</label><textarea id="${id}f" class="fld" rows="3" maxlength="${field.max}" placeholder="${esc(field.placeholder||'')}" aria-describedby="${id}h" style="min-height:84px;resize:vertical"></textarea><span class="muted xs" id="${id}h">${esc(field.hint||'')}</span></div>`:''}
   <div class="row mbtns"><button class="btn" data-m="no">${esc(cancelLabel||t('cancel'))}</button><button class="btn pri" data-m="ok">${esc(okLabel)}</button></div></div>`;
  document.body.appendChild(host);
- const btns=[...host.querySelectorAll('button')];
- const done=ok=>{document.removeEventListener('keydown',onKey,true);host.remove();modalClose=null;if(prev&&prev.focus&&document.contains(prev))prev.focus();if(ok){onOk&&onOk()}else{onCancel&&onCancel()}};
+ const btns=[...host.querySelectorAll('textarea,button')],ta=host.querySelector('textarea'),okBtn=host.querySelector('[data-m=ok]');
+ if(ta){okBtn.disabled=true;ta.addEventListener('input',()=>{okBtn.disabled=ta.value.trim().length<field.min})}
+ const done=ok=>{document.removeEventListener('keydown',onKey,true);host.remove();modalClose=null;if(prev&&prev.focus&&document.contains(prev))prev.focus();if(ok){onOk&&onOk(ta?ta.value.trim():undefined)}else{onCancel&&onCancel()}};
  function onKey(e){
   if(e.key==='Escape'){e.preventDefault();e.stopPropagation();done(false)}
   else if(e.key==='Tab'){ // keep focus inside the dialog
    const i=btns.indexOf(document.activeElement);e.preventDefault();
    btns[(i+(e.shiftKey?-1:1)+btns.length)%btns.length].focus()}}
- host.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b)done(b.dataset.m==='ok')});
+ host.addEventListener('click',e=>{const b=e.target.closest('[data-m]');if(b&&!b.disabled)done(b.dataset.m==='ok')});
  document.addEventListener('keydown',onKey,true);
  modalClose=done;btns[0].focus();
+ if(ta)ta.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)&&!okBtn.disabled){e.preventDefault();done(true)}});
  return done}
 
-/* ---------- address search (Nominatim) ---------- */
+/* ---------- address search (2GIS optional, Photon, Nominatim fallback) ---------- */
 const NOM_SEARCH='https://nominatim.openstreetmap.org/search';
 const NOM_BOX='76.75,43.40,77.15,43.15'; // Almaty: left,top,right,bottom
+const ALM={w:76.75,s:43.15,e:77.15,n:43.40};
+const inAlmaty=p=>p.lat>=ALM.s&&p.lat<=ALM.n&&p.lng>=ALM.w&&p.lng<=ALM.e;
+const fmtAddr=(road,hn)=>road?(hn?(lang==='en'?hn+' '+road:road+', '+hn):road):'';
 const searchCache=new Map();
 let searchCtl=null;
 const metersOf=bb=>{const [s,n,w,e]=bb.map(Number);return{h:distM({lat:s,lng:w},{lat:n,lng:w}),w:distM({lat:s,lng:w},{lat:s,lng:e})}};
+const abortErr=()=>new DOMException('aborted','AbortError');
+const isAbort=e=>e&&e.name==='AbortError';
+
+/* --- text helpers: transliteration, edit distance, query parsing --- */
+// Cyrillic (ru + kk letters) -> rough latin sounds, so "жандосова" and "zhandosova" meet in one key
+const CYR_FROM='абвгдежзийклмнопрстуфхцчшщъыьэюяәғқңөұүһі';
+const CYR_TO=['a','b','v','g','d','e','j','z','i','i','k','l','m','n','o','p','r','s','t','u','f','h','c','c','s','s','','i','','e','u','a','a','g','k','n','o','u','u','h','i'];
+function canon(s){
+ s=String(s||'').toLowerCase().replace(/ё/g,'е');
+ let o='';for(const ch of s){const i=CYR_FROM.indexOf(ch);o+=i>=0?CYR_TO[i]:ch}
+ o=o.replace(/zh/g,'j').replace(/kh/g,'h').replace(/sh/g,'s').replace(/ch|ts/g,'c').replace(/y[ua]/g,m=>m==='yu'?'u':'a').replace(/y[eo]/g,'e')
+  .replace(/y/g,'i').replace(/w/g,'v').replace(/q/g,'k').replace(/x/g,'ks')
+  .replace(/[^a-z0-9 ]/g,' ').replace(/(.)\1+/g,'$1').replace(/\s+/g,' ').trim();
+ return o}
+// Damerau-Levenshtein (optimal string alignment): counts a swap of two letters as one edit
+function editDist(a,b){
+ const n=a.length,m=b.length;if(!n)return m;if(!m)return n;
+ const d=[];for(let i=0;i<=n;i++){d.push([i]);}for(let j=1;j<=m;j++)d[0][j]=j;
+ for(let i=1;i<=n;i++)for(let j=1;j<=m;j++){
+  const c=a[i-1]===b[j-1]?0:1;
+  d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+c);
+  if(i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1])d[i][j]=Math.min(d[i][j],d[i-2][j-2]+1)}
+ return d[n][m]}
+const strSim=(a,b)=>{const m=Math.max(a.length,b.length);return m?1-editDist(a,b)/m:0};
+// Similarity of one typed word to one candidate word; a typed prefix counts as a match
+function tokSim(q,c){
+ if(!q||!c)return 0;
+ if(c.startsWith(q))return q.length>=3?1:.8;
+ return Math.max(strSim(q,c),.95*strSim(q,c.slice(0,q.length)))}
+// Words that only say "street / avenue / microdistrict / house" and carry no name
+const PREFIX_RE=/^(ул|улица|көше|көшесі|кошесі|пр|пр-т|пркт|проспект|даңғыл|даңғылы|дангылы|мкр|мкр-н|микрорайон|мөлтекаудан|шағынаудан|бульвар|бул|д|дом|үй|st|street|ave|avenue|str)$/;
+const HOUSE_RE=/^\d+[a-zа-я]?(\/\d+)?$/;
+// "Ул. Жандосва 55" -> {street:'жандосва', house:'55', toks:['жандосва'], full:'жандосва 55'}
+function parseQuery(q){
+ const all=String(q||'').toLowerCase().replace(/[.,;]/g,' ').replace(/\s+/g,' ').trim().split(' ').filter(Boolean);
+ let house='';
+ for(let i=all.length-1;i>=0;i--)if(HOUSE_RE.test(all[i])){house=all[i];all.splice(i,1);break}
+ const toks=all.filter(w=>!PREFIX_RE.test(w));
+ const street=toks.join(' ');
+ return{street,house,toks,full:(street+(house?' '+house:'')).trim()}}
+// Score a candidate against the parsed query: street-name similarity plus a house-number bonus
+function scorePlace(p,qp){
+ const own=parseQuery(p.label);
+ const words=new Set(canon(p.street||'').split(' ').concat(canon(own.street).split(' ')).filter(Boolean));
+ const qt=canon(qp.street).split(' ').filter(Boolean);
+ let s=.5;
+ if(qt.length){
+  let tot=0;qt.forEach(q=>{let b=0;words.forEach(c=>{b=Math.max(b,tokSim(q,c))});tot+=b});
+  s=tot/qt.length;
+  if(s<.55)return 0}
+ const ch=String(p.house||own.house||'').toLowerCase();
+ if(qp.house){if(ch===qp.house)s+=.5;else if(ch&&ch.startsWith(qp.house))s+=.15;else if(ch)s-=.25}
+ else if(!ch)s+=.1; // plain street first when no number was typed
+ return s}
+function rankPlaces(list,qp){
+ const seen=new Set(),out=[];
+ list.filter(inAlmaty).map((p,i)=>({p,i,s:scorePlace(p,qp)})).filter(o=>o.s>0).sort((a,b)=>b.s-a.s||a.i-b.i).forEach(o=>{
+  const k=canon(o.p.label);if(seen.has(k))return;seen.add(k);out.push(o.p)});
+ return out.slice(0,5)}
+// Wrap the words that match what the user typed in <mark>; returns safe HTML
+function hlText(label,q){
+ const qp=parseQuery(q),qt=canon(qp.street).split(' ').filter(Boolean);
+ return String(label).split(/([\s,]+)/).map(w=>{
+  if(!w||/^[\s,]+$/.test(w))return esc(w);
+  const hit=(qp.house&&w.toLowerCase()===qp.house)||(!/^\d/.test(w)&&qt.some(x=>tokSim(x,canon(w))>=.75));
+  return hit?'<mark>'+esc(w)+'</mark>':esc(w)}).join('')}
+
+/* --- providers --- */
+const gateAt={};
+// Per-provider rate limit: one request per `gap` ms; a slot is awaited unless the search was aborted
+async function gate(name,gap,sig){
+ const now=Date.now(),at=Math.max(now,gateAt[name]||0);gateAt[name]=at+gap;
+ if(at>now)await new Promise(r=>setTimeout(r,at-now));
+ if(sig&&sig.aborted)throw abortErr()}
+const uniq=a=>a.filter((x,i)=>x&&a.indexOf(x)===i);
 // Turn a raw Nominatim item into what the UI needs
 function normPlace(it){
  const a=it.address||{},road=a.road||a.pedestrian||a.footway||'';
- const street=road?(a.house_number?(lang==='en'?a.house_number+' '+road:road+', '+a.house_number):road):'';
+ const street=fmtAddr(road,a.house_number);
  const area=a.suburb||a.city_district||a.neighbourhood||a.quarter||'';
  const named=it.name&&it.name!==road?it.name:'';
  const main=named||street||String(it.display_name||'').split(',')[0];
@@ -384,27 +465,76 @@ function normPlace(it){
  const m=bb.length===4&&bb.every(isFinite)?metersOf(bb):null;
  // Buildings and small objects: zoom in; streets and districts: fit the bounding box
  const point=!!a.house_number||it.category==='building'||['house','building'].includes(it.addresstype)||!m||(m.h<250&&m.w<250);
- return{lat:+it.lat,lng:+it.lon,label:main,sub,addr:street||main,kind:point?'point':'area',bounds:point||!m?null:[[bb[0],bb[2]],[bb[1],bb[3]]]}}
+ return{lat:+it.lat,lng:+it.lon,label:main,sub,addr:street||main,street:road,house:a.house_number||'',kind:point?'point':'area',bounds:point||!m?null:[[bb[0],bb[2]],[bb[1],bb[3]]]}}
+async function nominatimSearch(q,sig){
+ await nomGate();if(sig.aborted)throw abortErr();
+ const res=await fetch(NOM_SEARCH+'?format=jsonv2&q='+encodeURIComponent(q)+'&viewbox='+NOM_BOX+'&bounded=1&addressdetails=1&limit=8&accept-language='+(lang==='kk'?'kk,ru':lang),{signal:sig});
+ if(!res.ok)throw new Error('nominatim '+res.status);
+ return(await res.json()).map(normPlace)}
+let photonLang=true; // Photon supports only default/en/de/fr: send lang only for English
+async function photonSearch(q,sig){
+ const url=()=>'https://photon.komoot.io/api/?q='+encodeURIComponent(q)+'&limit=8'+(photonLang&&lang==='en'?'&lang=en':'')+'&bbox=76.75,43.15,77.15,43.40';
+ await gate('photon',1000,sig);
+ let res=await fetch(url(),{signal:sig});
+ if(res.status===400&&photonLang){photonLang=false;await gate('photon',1000,sig);res=await fetch(url(),{signal:sig})}
+ if(!res.ok)throw new Error('photon '+res.status);
+ return((await res.json()).features||[]).map(f=>{
+  const p=f.properties||{},c=(f.geometry||{}).coordinates||[];
+  const road=p.street||(p.osm_key==='highway'?p.name:'');
+  const named=p.name&&p.name!==road?p.name:'';
+  const street=fmtAddr(road,p.housenumber);
+  const label=named||street||p.name||'';
+  const ex=Array.isArray(p.extent)&&p.extent.length===4?p.extent:null; // [minLon,maxLat,maxLon,minLat]
+  const area=!p.housenumber&&!named&&ex;
+  return{lat:c[1],lng:c[0],label,sub:uniq([named?street:'',p.district||p.suburb||p.locality||p.city||'']).filter(x=>x!==label).join(', '),addr:street||label,street:road,house:p.housenumber||'',kind:area?'area':'point',bounds:area?[[ex[3],ex[0]],[ex[1],ex[2]]]:null}
+ }).filter(p=>p.label&&isFinite(p.lat)&&isFinite(p.lng))}
+let dgisOff=0; // after an error or quota hit, skip 2GIS for a while
+async function dgisSearch(q,key,sig){
+ await gate('dgis',1000,sig);
+ const url='https://catalog.api.2gis.com/3.0/suggests?q='+encodeURIComponent(q)+'&key='+encodeURIComponent(key)+'&location=76.9286,43.2567&locale=ru_KZ&fields=items.point&type=building,street,adm_div.district,adm_div.living_area&page_size=8';
+ const res=await fetch(url,{signal:sig});
+ if(!res.ok)throw new Error('2gis '+res.status);
+ const j=await res.json();
+ if(j.meta&&j.meta.code&&j.meta.code>=400)throw new Error('2gis '+j.meta.code);
+ return(((j.result||{}).items)||[]).filter(it=>it.point).map(it=>{
+  const label=it.type==='building'&&it.address_name?it.address_name:(it.name||it.address_name||'');
+  const parts=label.split(',').map(x=>x.trim());
+  const sub=uniq(String(it.full_name||'').split(',').map(x=>x.trim())).filter(x=>x&&!parts.includes(x)&&!/^(алматы|almaty)$/i.test(x)).join(', ');
+  const own=parseQuery(label);
+  return{lat:it.point.lat,lng:it.point.lon,label,sub,addr:label,street:own.street,house:own.house,kind:'point',bounds:null}
+ }).filter(p=>p.label)}
+const cachedPlaces=q=>searchCache.get(lang+'|'+parseQuery(q).full);
 async function searchPlaces(q){
- const key=lang+'|'+q.toLowerCase();
+ const qp=parseQuery(q);
+ if(!qp.full)return[];
+ const key=lang+'|'+qp.full;
  if(searchCache.has(key))return searchCache.get(key);
  if(searchCtl)searchCtl.abort(); // a newer query makes the older one stale
- const ctl=searchCtl=new AbortController();
- await nomGate();
- if(ctl.signal.aborted)throw new DOMException('aborted','AbortError');
- const url=NOM_SEARCH+'?format=jsonv2&q='+encodeURIComponent(q)+'&viewbox='+NOM_BOX+'&bounded=1&addressdetails=1&limit=5&accept-language='+(lang==='kk'?'kk,ru':lang);
- const res=await fetch(url,{signal:ctl.signal});
- if(!res.ok)throw new Error('http '+res.status);
- const items=(await res.json()).map(normPlace).filter(p=>isFinite(p.lat)&&isFinite(p.lng));
+ const ctl=searchCtl=new AbortController(),sig=ctl.signal;
+ let ok=false,items=[];
+ // Try one provider; real network errors are swallowed so the next provider can answer, aborts are not
+ const tryRun=async fn=>{try{const raw=await fn();ok=true;items=rankPlaces(raw,qp)}catch(e){if(isAbort(e))throw e}};
+ const dkey=(window.CITYFIX_CONFIG||{}).dgisKey;
+ if(dkey&&Date.now()>dgisOff){
+  try{const raw=await dgisSearch(qp.full,dkey,sig);ok=true;items=rankPlaces(raw,qp)}
+  catch(e){if(isAbort(e))throw e;dgisOff=Date.now()+10*60*1000}} // silent fallback to Photon
+ if(!items.length)await tryRun(()=>photonSearch(qp.full,sig));
+ if(!items.length&&qp.house)await tryRun(()=>photonSearch(qp.street,sig)); // number may be missing in OSM: keep the street
+ if(!items.length)await tryRun(()=>nominatimSearch(qp.full,sig));
+ if(!ok)throw new Error('search failed');
  searchCache.set(key,items);
  return items}
 /* One reusable combobox. `opts.state` ({q,items,status,active}) lives in the caller so the
-   field survives re-renders. opts: id, state, onSelect(place), onClear(). */
+   field survives re-renders. opts: id, state, onSelect(place), onClear(),
+   optional: placeholder, noAriaLabel (caller renders a visible <label for=id>),
+   fillText(place) -> text put in the field after a pick, onText(text) -> called while typing
+   (free text is kept by the caller). Returns {input, setValue(text,placeholder), destroy()}. */
 function addrSearch(host,opts){
  const st=opts.state,id=opts.id;
  Object.assign(st,{q:st.q||'',items:st.items||[],status:st.status||'idle',active:-1},{});
+ const aria=opts.noAriaLabel?'':`aria-label="${esc(t('searchLabel'))}"`;
  host.innerHTML=`<div class="sbox"><div class="sfield">${ic('<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',20,'currentColor',2)}
-  <input id="${id}" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list" aria-label="${esc(t('searchLabel'))}" placeholder="${esc(t('searchPh'))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="${esc(st.q)}">
+  <input id="${id}" type="text" role="combobox" aria-autocomplete="list" aria-haspopup="listbox" aria-expanded="false" aria-controls="${id}-list" ${aria} placeholder="${esc(opts.placeholder||t('searchPh'))}" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="${esc(st.q)}">
   <button type="button" class="sclear" aria-label="${esc(t('searchClear'))}" hidden>${ic(I.close,18)}</button></div>
   <div class="spop" hidden><ul id="${id}-list" role="listbox" aria-label="${esc(t('searchLabel'))}"></ul><div class="smsg"></div></div>
   <div class="vh" role="status" aria-live="polite"></div></div>`;
@@ -415,7 +545,7 @@ function addrSearch(host,opts){
   if(dead)return;
   clr.hidden=!st.q;
   const hasItems=st.status==='ok'&&st.items.length>0;
-  ul.innerHTML=hasItems?st.items.map((p,i)=>`<li role="option" id="${optId(i)}" data-i="${i}" class="sopt" aria-selected="${i===st.active}">${ic(I.pin,18,'var(--accent)')}<span class="grow"><b>${esc(p.label)}</b>${p.sub?`<br><span class="muted xs">${esc(p.sub)}</span>`:''}</span></li>`).join(''):'';
+  ul.innerHTML=hasItems?st.items.map((p,i)=>`<li role="option" id="${optId(i)}" data-i="${i}" class="sopt" aria-selected="${i===st.active}">${ic(I.pin,18,'var(--accent)')}<span class="grow"><b>${hlText(p.label,st.q)}</b>${p.sub?`<br><span class="muted xs">${esc(p.sub)}</span>`:''}</span></li>`).join(''):'';
   ul.hidden=!hasItems;
   // status line under/instead of the list
   let m='',retry=false;
@@ -450,19 +580,20 @@ function addrSearch(host,opts){
   clearTimeout(timer);
   const q=st.q.trim();
   if(q.length<3){if(searchCtl)searchCtl.abort();st.items=[];st.status=q?'min':'idle';st.active=-1;paint();return}
-  const cached=searchCache.get(lang+'|'+q.toLowerCase());
+  const cached=cachedPlaces(q);
   if(cached){st.items=cached;st.status=cached.length?'ok':'none';st.active=-1;paint();return}
   st.status='loading';paint();
-  timer=setTimeout(run,600)} // debounce
+  timer=setTimeout(run,400)} // debounce
  function choose(i){
   const p=st.items[i];if(!p)return;
-  clearTimeout(timer);st.q=p.label;st.items=[];st.status='idle';st.active=-1;showPop=false;
-  inp.value=p.label;paint();opts.onSelect&&opts.onSelect(p)}
+  const text=opts.fillText?opts.fillText(p):p.label;
+  clearTimeout(timer);st.q=text;st.items=[];st.status='idle';st.active=-1;showPop=false;
+  inp.value=text;paint();opts.onSelect&&opts.onSelect(p)}
  function clear(){
   clearTimeout(timer);if(searchCtl)searchCtl.abort();
   st.q='';st.items=[];st.status='idle';st.active=-1;inp.value='';showPop=false;paint();
   opts.onClear&&opts.onClear();inp.focus()}
- inp.addEventListener('input',()=>{st.q=inp.value;showPop=true;schedule()});
+ inp.addEventListener('input',()=>{st.q=inp.value;showPop=true;opts.onText&&opts.onText(st.q);schedule()});
  inp.addEventListener('focus',()=>{if(st.items.length||st.status==='min'){showPop=true;paint()}});
  inp.addEventListener('keydown',e=>{
   const n=st.items.length;
@@ -472,6 +603,7 @@ function addrSearch(host,opts){
   else if(e.key==='Enter'){
    e.preventDefault();
    if(st.active>=0)choose(st.active);
+   else if(opts.onText){showPop=false;paint()} // free-text field: keep what was typed
    else if(st.status==='ok'&&n)choose(0);
    else if(st.q.trim().length>=3){clearTimeout(timer);showPop=true;run()}} // search now, skip the debounce
   else if(e.key==='Escape'){
@@ -485,7 +617,23 @@ function addrSearch(host,opts){
  clr.addEventListener('click',clear);
  host.addEventListener('focusout',e=>{if(!host.contains(e.relatedTarget)){showPop=false;paint()}});
  paint();
- return{input:inp,destroy(){dead=true;clearTimeout(timer);if(st.paint===paint)st.paint=null}}}
+ return{input:inp,
+  // Set the text from outside (pin moved, GPS): no search, list closed
+  setValue(text,placeholder){clearTimeout(timer);if(searchCtl)searchCtl.abort();st.q=text||'';st.items=[];st.status='idle';st.active=-1;showPop=false;inp.value=st.q;if(placeholder)inp.placeholder=placeholder;paint()},
+  destroy(){dead=true;clearTimeout(timer);if(st.paint===paint)st.paint=null}}}
+
+/* ---------- photo lightbox: any <button data-zoom><img></button> opens its image full size ---------- */
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-zoom]');if(!b)return;
+ const img=b.querySelector('img');if(!img)return;
+ const prev=document.activeElement,host=document.createElement('div');host.className='modalwrap lightbox';
+ host.innerHTML=`<div class="scrim2" data-x></div><div role="dialog" aria-modal="true" aria-label="${esc(img.alt)}" class="lbox"><img src="${img.src}" alt="${esc(img.alt)}"><button class="btn lbclose" data-x aria-label="${esc(t('close'))}">${ic(I.close,20)}</button></div>`;
+ document.body.appendChild(host);
+ const shut=()=>{document.removeEventListener('keydown',onKey,true);host.remove();if(prev&&prev.focus&&document.contains(prev))prev.focus()};
+ const onKey=ev=>{if(ev.key==='Escape'||ev.key==='Tab'){ev.preventDefault();ev.stopPropagation();if(ev.key==='Escape')shut()}};
+ document.addEventListener('keydown',onKey,true);
+ host.addEventListener('click',()=>shut());
+ host.querySelector('.lbclose').focus()});
 
 /* ---------- PWA ---------- */
 let installEvt=null;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installEvt=e;window.dispatchEvent(new Event('cf-install'))});
